@@ -3,7 +3,9 @@
 Updated 25 Dec 2026. **Stage 0 is complete: every check passed.** fp16 is used for all models.
 
 ## Next step (Kirudhi)
-Stage 1 notebook is being built.
+1. Import `notebooks/stage1_kaggle.ipynb` into Kaggle (GPU T4 x2, internet on) and use Save & Run All.
+2. Put the contents of `stage1_results.zip` in `results/`, and keep the notebook's output: it holds the base activations for Stage 2.
+3. **GATE 1**: discuss the result before Stage 2.
 
 ## Checklist
 ### Stage 0: setup and wire checks

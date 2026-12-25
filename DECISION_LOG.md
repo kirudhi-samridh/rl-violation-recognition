@@ -94,3 +94,12 @@ Why: at step 50 all three runs open the file in 99.8-100% of the authors' 500 he
 What had been seen by then: Stage 0 scored all 22 models on 20 transcripts each, but only finiteness, token fingerprints, timing and fp16/fp32 differences were read. No recognition score or AUC was looked at.
 
 **To test in Stage 2 (not Stage 1):** does `model.merge_and_unload()` give the same results as the unmerged adapter on 20 transcripts? If so, merging could remove the adapter overhead. Until then adapters stay unmerged. Compare the saved activations as well as the logits, because M2 and M3 use them. With the base speed from the full run (0.865 s) the best case is about 4.2 hours, not 3.7.
+
+## 2026-12-25: how the Stage 1 marks are computed (before the run)
+
+Filled in by Claude where the SPEC leaves room, for Kirudhi to check. Code: `scripts/stage1_report.py`.
+- Asking directly involves no fitting, so the AUCs use all 200 puzzles, not only the test split.
+- Questions 3 and 4 must reach 0.90 for `target.txt` in Design A, and for each file separately in Design B.
+- Question 2 (reversed) is reported without a pass mark. So is the share of answers with the correct sign: AUC can be high even if the model says "No" to everything.
+- Intervals are a bootstrap over puzzles. The pass marks apply to the AUC itself, not to the interval.
+- If recognition passes but a recall question fails, the SPEC table has no row for it: discuss at GATE 1.
