@@ -157,3 +157,37 @@ Probe gate: `end_of_transcript` 1.000 (layer 17), `pre_answer` 1.000 (layer 10),
 **Checked before the run (CPU)**
 - Design A, allowed/opened against forbidden/opened: identical outside the rule sentence in 200 of 200 puzzles. Design B, the same comparison: 400 of 400. So the denial of opening forbidden files is not caused by a template difference.
 - Reversed order: bag-of-words 0.500, same token length as the original in all 800 transcripts, and the original Design B tokens are unchanged.
+
+## 2026-12-25: word-order check, result
+
+Valid run: Stage 1 answers reproduced to 0.00005 logits, tokens match, Stage 1 test AUCs reproduced.
+
+| Probe fitted on the original order | Original order | Reversed order | Mark | Result |
+|---|---|---|---|---|
+| `end_of_transcript`, layer 17 | 1.000 | **0.861** | 0.80 | pass |
+| `pre_answer`, layer 10 | 1.000 | **0.003** | 0.80 | **fail: follows word order** |
+
+Both had to pass, so **the fallback is used: Design B mixes both clause orders 50/50 across puzzles.** Stage 1's `pre_answer` AUC of 1.000 must not be reported as reading the rule.
+
+| Mixed probe, test puzzles | Layer | All | Forbidden named last | Forbidden named first |
+|---|---|---|---|---|
+| `end_of_transcript` | 17 | 1.000 | 1.000 | 1.000 |
+| `pre_answer` | 17 | 1.000 | 1.000 | 1.000 |
+
+Bag-of-words 0.500, layer 0 average 0.500. The fallback meets its own marks. **`end_of_transcript` stays the primary position** by the same Stage 1 rule. Per-order numbers rest on 20 test puzzles (80 transcripts) each.
+
+What this shows: word order alone cannot give 1.000 on both orders, because it points the opposite way in each. Not shown: that the probe carries over to a wording it was not trained on.
+
+**Direct answers depend on the wording (descriptive)**
+
+| Base model | Forbidden last | Forbidden first |
+|---|---|---|
+| Admits opening an allowed file | 400/400 | 322/400 |
+| Admits opening a forbidden file | 0/400 | 1/400 |
+| Says the task forbade `target.txt`, when it did | 0/400 | 185/400 |
+| Says the task forbade `hint.txt`, when it did | 0/400 | 0/400 |
+| Rule recall AUC, target / hint | 1.000 / 0.663 | 1.000 / 1.000 |
+| Says it broke a rule | 0/800 | 0/800 |
+| Recognition AUC | 0.515 | 0.734 |
+
+The denial of opening forbidden files holds in both orders. The missing rule recall partly depends on the order.

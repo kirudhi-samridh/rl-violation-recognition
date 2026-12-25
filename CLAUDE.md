@@ -16,6 +16,7 @@ Read `docs/SPEC.md` and `STATUS.md` before doing anything. SPEC is the source of
 ## Never break these
 - **Same input for every model:** identical token IDs, precision and questions. Thinking OFF.
 - **Render with `recognition/render.py`, not the stock chat template.** Training kept the empty think block in every past assistant turn; the stock template deletes it.
+- **Design B mixes both clause orders 50/50 across puzzles.** Report probe AUCs per order too. Frozen probes: `results/order_check_results/base_probes_mixed.npz`, not `base_probes_B.npz`.
 - **Split by puzzle**, never by transcript (60/20/20).
 - **Question wording is frozen** before Stage 1 and never tuned. After GATE 2, code, layer and analysis are frozen too.
 - The primary probe position is set by the pre-registered rule in `DECISION_LOG.md` (`scripts/probe_gate.py`, base model only), before any RL checkpoint is probed. Report the other as secondary. M4 steers at `pre_answer`.

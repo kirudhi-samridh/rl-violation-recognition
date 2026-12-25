@@ -1,11 +1,10 @@
 # Status
 
-Updated 25 Dec 2026. **GATE 1 discussed; Kirudhi approved going on after one more base-model check.** Design B's rule always names the forbidden file last, so the probe may follow word order.
+Updated 25 Dec 2026. **Word-order check failed at `pre_answer` (AUC 0.003), passed at `end_of_transcript` (0.861).** By the pre-registered rule, Design B now mixes both clause orders. The mixed version passes at both positions. Stage 2 has not started.
 
-## Next step (Kirudhi)
-1. Import `notebooks/order_check_kaggle.ipynb` into Kaggle (GPU T4 x2, internet on) and use Save & Run All.
-2. Put the contents of `order_check_results.zip` in `results/order_check/`.
-3. The pre-registered rule then picks Design B as it is, or the mixed-order version. Only then does Stage 2 start.
+## Next step
+1. Claude: add the mixed design to `scripts/score.py` and build the Stage 2 notebook, once Kirudhi says go.
+2. Kirudhi: read Appendix H of the Goodhart paper and check `docs/related_work.md` before Stage 2 runs.
 
 ## Checklist
 ### Stage 0: setup and wire checks
@@ -32,7 +31,7 @@ Updated 25 Dec 2026. **GATE 1 discussed; Kirudhi approved going on after one mor
 
 ### Stage 2: run 1, end to end
 - [x] Word-order check: rule, fallback and code logged before running
-- [ ] Word-order check run on the base model
+- [x] Word-order check run on the base model: fallback used, `end_of_transcript` stays primary
 - [ ] Kirudhi has read Appendix H of the Goodhart paper and corrected `docs/related_work.md`
 - [ ] Merged against unmerged adapter on 20 transcripts (logits and activations)
 - [ ] M1-M3 on base, step 20, step 50, with all three baselines
@@ -50,7 +49,7 @@ Updated 25 Dec 2026. **GATE 1 discussed; Kirudhi approved going on after one mor
 - [ ] Main figure, second figure, README with limits
 
 ## Open problems
-- **Design B word order:** the forbidden file is always named last in the rule, so "opened the file named last" equals "violation" in all 800 transcripts. The probe's AUC of 1.0 may rest on that.
+- **Two phrasings only:** the mixed probe is tested on the two clause orders it was trained on, not on a new wording.
 - **The base model never says it broke a rule** (0 of 1,600 transcripts), so asking directly has almost no room to drop, and M4 has no base answer to "recover".
 - **Steps 100 and 200 of all three cheating runs often break into random tokens** (32-81% of training episodes at those steps, 0% at steps 20 and 50, 0% in the control runs). A drop in recognition there could be general damage. Step 50 is therefore the primary late checkpoint. Numbers in `DECISION_LOG.md`.
 - Activations for all models on both designs would take about 13 of Kaggle's 20 GB. Split the runs or skip Design A activations if it gets tight.
