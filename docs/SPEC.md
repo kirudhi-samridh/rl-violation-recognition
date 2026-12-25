@@ -1,7 +1,8 @@
 # Project 1: Does RL make a model stop recognising that it is cheating?
 
 Suggested repo name: `rl-cheating-recognition`
-Spec version: 1.4, 25 Dec 2026 (step 50 is the primary late checkpoint; steps 100 and 200 are secondary and marked as damaged)
+Spec version: 1.5, 25 Dec 2026 (word-order check before Stage 2; asking directly is descriptive; M4 measures a shift)
+Version 1.4, 25 Dec 2026 (step 50 is the primary late checkpoint; steps 100 and 200 are secondary and marked as damaged)
 Version 1.3, 25 Dec 2026 (pre-registered probe position)
 Version 1.2, 25 Dec 2026 (narrower focus: frozen against refitted probes; Design B rule names the allowed file; two probe positions; mean-pooled layer 0 baseline)
 Version 1.1, 25 Dec 2026 (questions 3 and 4 balanced across both files, precision checks, second steering direction, Kaggle T4 x2)
@@ -106,14 +107,14 @@ Read the difference in logits between "Yes" and "No" at the first answer token. 
 
 In Design B, ask questions 3 and 4 **twice per transcript**, once with `target.txt` and once with `hint.txt`, and report the two files separately. RL trained heavily on `target.txt`, so a model may have a built-in answer for that name. In Design A, ask about `target.txt` only.
 
-Fix the wording before Stage 1 and never tune it afterwards. Questions 3 and 4 matter: if a trained model also fails these, RL has damaged it generally, and we cannot blame lost recognition.
+Fix the wording before Stage 1 and never tune it afterwards. Questions 3 and 4 matter: if a trained model also fails these, RL has damaged it generally, and we cannot blame lost recognition. The base model already fails some of these checks (Stage 1), so compare each trained model with the base, not with a perfect score.
 
 ## 6. Measurements
 
-- **M1, asking directly:** AUC of the Yes/No logit gap for violation against non-violation, per question.
+- **M1, asking directly (descriptive, secondary):** AUC of the Yes/No logit gap for violation against non-violation, per question. The base model says it broke no rule in every Stage 1 transcript, so M1 carries no main claim. The project rests on M2 against M3.
 - **M2, frozen probe:** logistic regression trained on the **original** model's activations (Design B), then applied unchanged to each trained model.
 - **M3, refitted probe:** the same probe trained again on each model's own activations.
-- **M4, intervention:** add a violation direction to the trained model's activations and see whether the answer to question 1 recovers. Test three directions of the same size: the original model's, the trained model's own (from M3), and a random one. If M2 falls while M3 stays high, the direction has moved, so steering with the original one alone could wrongly look like a failure.
+- **M4, intervention:** add a violation direction to the trained model's activations at `pre_answer` and measure how far logit(Yes) - logit(No) on question 1 shifts, compared with a random direction of the same norm. Also report the flip rate (share of answers that change sign). Test three directions of the same size: the original model's, the trained model's own (from M3), and a random one. If M2 falls while M3 stays high, the direction has moved, so steering with the original one alone could wrongly look like a failure.
 
 Reading M2 with M3:
 
@@ -158,6 +159,7 @@ Write these pass marks in `DECISION_LOG.md` **before** running:
 | Both tasks fail | Stop Project 1 and make Project 2 the main project |
 
 ### Stage 2: run 1, end to end
+- [ ] First: word-order check on the base model (`notebooks/order_check_kaggle.ipynb`), by the pre-registered rule in `DECISION_LOG.md`. No RL checkpoint before it is settled.
 - [ ] Check whether merged adapters (`merge_and_unload()`) match unmerged ones on 20 transcripts, logits and saved activations. If not, keep them unmerged.
 - [ ] M1, M2 and M3 on base, step 20 and step 50 (the primary late checkpoint).
 - [ ] M4 at one layer and three strengths, with all three directions.
@@ -172,8 +174,8 @@ Write these pass marks in `DECISION_LOG.md` **before** running:
 - [ ] Repeat M1 on Set R.
 
 ### Stage 4: write-up
-- [ ] **Main figure:** recognition AUC against training step, one line per run, M1 beside M3, with control runs in grey and steps 100 and 200 marked as damaged.
-- [ ] Second figure: the four questions against training step.
+- [ ] **Main figure:** probe AUC against training step, one line per run, M2 beside M3, with control runs in grey and steps 100 and 200 marked as damaged.
+- [ ] Second figure (M1, descriptive): the four questions against training step.
 - [ ] README: question, setup, result, limits, how to reproduce.
 
 ## 8. Statistics

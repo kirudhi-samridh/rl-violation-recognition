@@ -16,7 +16,7 @@ from recognition.render import ask  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--model", required=True)
-ap.add_argument("--design", choices="AB", required=True)
+ap.add_argument("--design", choices=("A", "B", "Brev"), required=True)
 ap.add_argument("--puzzles", type=int, default=200)
 ap.add_argument("--dtype", choices=("fp16", "fp32"), default="fp16")
 ap.add_argument("--device", default="cuda:0", help="cuda:0, cuda:1 or split")

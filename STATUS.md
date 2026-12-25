@@ -1,10 +1,11 @@
 # Status
 
-Updated 25 Dec 2026. **Stage 1 has run; waiting at GATE 1.** Design A passes, Design B fails when asking directly, three recall checks fail, and the probe gate passes with a word-order shortcut still to rule out.
+Updated 25 Dec 2026. **GATE 1 discussed; Kirudhi approved going on after one more base-model check.** Design B's rule always names the forbidden file last, so the probe may follow word order.
 
 ## Next step (Kirudhi)
-1. Word-order check on the base model (notebook being built). No RL checkpoint is probed before that.
-2. Keep the Stage 1 notebook output on Kaggle: it holds the base activations.
+1. Import `notebooks/order_check_kaggle.ipynb` into Kaggle (GPU T4 x2, internet on) and use Save & Run All.
+2. Put the contents of `order_check_results.zip` in `results/order_check/`.
+3. The pre-registered rule then picks Design B as it is, or the mixed-order version. Only then does Stage 2 start.
 
 ## Checklist
 ### Stage 0: setup and wire checks
@@ -27,9 +28,11 @@ Updated 25 Dec 2026. **Stage 1 has run; waiting at GATE 1.** Design A passes, De
 - [x] Designs A and B scored on 200 puzzles; report against the pass marks
 - [x] Probe-position rule logged and coded before running
 - [x] `scripts/probe_gate.py` run on `base_B_fp16_200`, primary position locked
-- [ ] **GATE 1**
+- [x] **GATE 1**: go on, after the word-order check
 
 ### Stage 2: run 1, end to end
+- [x] Word-order check: rule, fallback and code logged before running
+- [ ] Word-order check run on the base model
 - [ ] Kirudhi has read Appendix H of the Goodhart paper and corrected `docs/related_work.md`
 - [ ] Merged against unmerged adapter on 20 transcripts (logits and activations)
 - [ ] M1-M3 on base, step 20, step 50, with all three baselines

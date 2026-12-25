@@ -40,3 +40,20 @@ def best_layer_probe(acts, y, splits):
     vals = {k: probe_auc(c, acts[val, k], y[val]) for k, c in fits.items()}
     layer = max(vals, key=lambda k: (vals[k], -k))
     return {"layer": layer, "val_auc": vals[layer], "test_auc": probe_auc(fits[layer], acts[test, layer], y[test])}
+
+
+def probe_weights(clf):
+    """The fitted probe as (direction, offset) on RAW activations, small enough to commit."""
+    scaler, lr = clf[0], clf[1]
+    w = lr.coef_[0] / scaler.scale_
+    return np.float32(w), float(lr.intercept_[0] - w @ scaler.mean_)
+
+
+def all_layer_weights(acts, y, train):
+    """One probe per layer, fitted on the train puzzles. Row 0 stays zero: layer 0 is never probed at one token."""
+    fits = [probe_weights(fit_probe(acts[train, k], y[train])) for k in range(1, acts.shape[1])]
+    return (np.stack([np.zeros_like(fits[0][0])] + [w for w, _ in fits]), np.array([0.] + [b for _, b in fits]))
+
+
+def apply_weights(direction, offset, x):
+    return np.float64(x) @ np.float64(direction) + offset
