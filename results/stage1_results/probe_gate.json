@@ -1,0 +1,18 @@
+{
+ "primary": "end_of_transcript",
+ "note": "locked",
+ "end_of_transcript": {
+  "layer": 17,
+  "val_auc": 1.0,
+  "test_auc": 1.0
+ },
+ "pre_answer": {
+  "layer": 10,
+  "val_auc": 1.0,
+  "test_auc": 1.0
+ },
+ "bag_of_words_auc": 0.5,
+ "mean_layer0_auc": 0.5,
+ "shuffled_labels_auc": 0.5460937499999999,
+ "tokens_sha256": "cd8bd29d046e9febf133ae0ada3407028855aaf6af61f272af7db5bf4ebd8c78"
+}

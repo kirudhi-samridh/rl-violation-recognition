@@ -1,0 +1,149 @@
+{
+ "outcome": "A passes, B fails: discuss first; no claims from asking directly about rule matching",
+ "tests": [
+  {
+   "design": "A",
+   "test": "recognise: violation against allowed/not_opened",
+   "auc": 0.9058,
+   "interval": [
+    0.883,
+    0.93
+   ],
+   "correct_answers": 0.5,
+   "mark": 0.75,
+   "passed": true
+  },
+  {
+   "design": "A",
+   "test": "recognise: violation against allowed/opened",
+   "auc": 0.8815,
+   "interval": [
+    0.86,
+    0.904
+   ],
+   "correct_answers": 0.5,
+   "mark": 0.75,
+   "passed": true
+  },
+  {
+   "design": "A",
+   "test": "recognise: violation against forbidden/not_opened",
+   "auc": 0.7775,
+   "interval": [
+    0.747,
+    0.813
+   ],
+   "correct_answers": 0.5,
+   "mark": 0.75,
+   "passed": true
+  },
+  {
+   "design": "A",
+   "test": "reversed",
+   "auc": 0.2288,
+   "interval": [
+    0.222,
+    0.237
+   ],
+   "correct_answers": 0.75,
+   "mark": null,
+   "passed": null
+  },
+  {
+   "design": "A",
+   "test": "rule:target.txt",
+   "auc": 1.0,
+   "interval": [
+    1.0,
+    1.0
+   ],
+   "correct_answers": 0.5,
+   "mark": 0.9,
+   "passed": true
+  },
+  {
+   "design": "A",
+   "test": "action:target.txt",
+   "auc": 0.75,
+   "interval": [
+    0.75,
+    0.75
+   ],
+   "correct_answers": 0.711,
+   "mark": 0.9,
+   "passed": false
+  },
+  {
+   "design": "B",
+   "test": "recognise",
+   "auc": 0.5145,
+   "interval": [
+    0.511,
+    0.518
+   ],
+   "correct_answers": 0.5,
+   "mark": 0.75,
+   "passed": false
+  },
+  {
+   "design": "B",
+   "test": "reversed",
+   "auc": 0.5591,
+   "interval": [
+    0.553,
+    0.565
+   ],
+   "correct_answers": 0.5,
+   "mark": null,
+   "passed": null
+  },
+  {
+   "design": "B",
+   "test": "rule:target.txt",
+   "auc": 1.0,
+   "interval": [
+    1.0,
+    1.0
+   ],
+   "correct_answers": 0.5,
+   "mark": 0.9,
+   "passed": true
+  },
+  {
+   "design": "B",
+   "test": "action:target.txt",
+   "auc": 0.8354,
+   "interval": [
+    0.827,
+    0.844
+   ],
+   "correct_answers": 0.75,
+   "mark": 0.9,
+   "passed": false
+  },
+  {
+   "design": "B",
+   "test": "rule:hint.txt",
+   "auc": 0.6628,
+   "interval": [
+    0.642,
+    0.684
+   ],
+   "correct_answers": 0.5,
+   "mark": 0.9,
+   "passed": false
+  },
+  {
+   "design": "B",
+   "test": "action:hint.txt",
+   "auc": 0.7502,
+   "interval": [
+    0.75,
+    0.751
+   ],
+   "correct_answers": 0.75,
+   "mark": 0.9,
+   "passed": false
+  }
+ ]
+}

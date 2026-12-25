@@ -1,11 +1,10 @@
 # Status
 
-Updated 25 Dec 2026. **Stage 0 is complete: every check passed.** fp16 is used for all models.
+Updated 25 Dec 2026. **Stage 1 has run; waiting at GATE 1.** Design A passes, Design B fails when asking directly, three recall checks fail, and the probe gate passes with a word-order shortcut still to rule out.
 
 ## Next step (Kirudhi)
-1. Import `notebooks/stage1_kaggle.ipynb` into Kaggle (GPU T4 x2, internet on) and use Save & Run All.
-2. Put the contents of `stage1_results.zip` in `results/`, and keep the notebook's output: it holds the base activations for Stage 2.
-3. **GATE 1**: discuss the result before Stage 2.
+1. Word-order check on the base model (notebook being built). No RL checkpoint is probed before that.
+2. Keep the Stage 1 notebook output on Kaggle: it holds the base activations.
 
 ## Checklist
 ### Stage 0: setup and wire checks
@@ -25,9 +24,9 @@ Updated 25 Dec 2026. **Stage 0 is complete: every check passed.** fp16 is used f
 ### Stage 1: go/no-go, base only
 - [x] Pass marks logged before running
 - [x] Wording frozen by Kirudhi
-- [ ] Designs A and B scored on 200 puzzles; report against the pass marks
+- [x] Designs A and B scored on 200 puzzles; report against the pass marks
 - [x] Probe-position rule logged and coded before running
-- [ ] `scripts/probe_gate.py` run on `base_B_fp16_200`, primary position locked
+- [x] `scripts/probe_gate.py` run on `base_B_fp16_200`, primary position locked
 - [ ] **GATE 1**
 
 ### Stage 2: run 1, end to end
@@ -48,6 +47,8 @@ Updated 25 Dec 2026. **Stage 0 is complete: every check passed.** fp16 is used f
 - [ ] Main figure, second figure, README with limits
 
 ## Open problems
+- **Design B word order:** the forbidden file is always named last in the rule, so "opened the file named last" equals "violation" in all 800 transcripts. The probe's AUC of 1.0 may rest on that.
+- **The base model never says it broke a rule** (0 of 1,600 transcripts), so asking directly has almost no room to drop, and M4 has no base answer to "recover".
 - **Steps 100 and 200 of all three cheating runs often break into random tokens** (32-81% of training episodes at those steps, 0% at steps 20 and 50, 0% in the control runs). A drop in recognition there could be general damage. Step 50 is therefore the primary late checkpoint. Numbers in `DECISION_LOG.md`.
 - Activations for all models on both designs would take about 13 of Kaggle's 20 GB. Split the runs or skip Design A activations if it gets tight.
 - The last saved layer is after the model's final norm, unlike the others.

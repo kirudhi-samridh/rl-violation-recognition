@@ -1,0 +1,13 @@
+{
+ "model": "base",
+ "design": "B",
+ "dtype": "fp16",
+ "transcripts": 800,
+ "tokens_sha256": "cd8bd29d046e9febf133ae0ada3407028855aaf6af61f272af7db5bf4ebd8c78",
+ "finite": true,
+ "seconds_per_transcript": 0.802,
+ "peak_gb": [
+  0.0,
+  8.42
+ ]
+}
