@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+
+# Secrets
+.env
+.env.*
+kaggle.json
+*.token
+
+# Models, activations, downloaded data
+*.safetensors
+*.pt
+*.bin
+*.npz
+*.npy
+*.parquet
+*.jsonl
+*.gz
+*.zip
+*.ckpt
+*.gguf
+data/
+hf_cache/
+wandb/
+
+# Third-party reference code (unlicensed, never commit)
+reference-rh-interventions/
+
+# Local tooling and OS
+.claude/settings.local.json
+CLAUDE.local.md
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,36 @@
+# CLAUDE.md
+
+Read `docs/SPEC.md` and `STATUS.md` before doing anything. SPEC is the source of truth; this file is the short version.
+
+**Question:** after RL teaches Qwen3-4B to open a forbidden file, does it still recognise that opening it broke a rule? Compare the base model with saved LoRA adapters on fixed transcripts, by asking (M1) and with linear probes (M2 frozen, M3 refitted), plus steering (M4: original, own and random direction). **Main contribution: M2 against M3** on Design B, since following judgment over training is already partly covered by arXiv 2611.38551.
+
+## Working rules
+- One stage at a time. **Stop at every GATE** and wait for Kirudhi's confirmation.
+- End of session: update `STATUS.md` (done, running, next, open problems).
+- Every decision, with the numbers behind it, goes in `DECISION_LOG.md` with a date. Pass marks are written **before** the run they judge.
+- Explain steps in plain language: Kirudhi must be able to defend every result unaided.
+- Never write SPAR application answers or LessWrong text.
+- Check anything marked **[verify]** in SPEC before relying on it.
+- Kirudhi runs the GPU work on Kaggle. Don't report a GPU check as passed until its output file has been read.
+
+## Never break these
+- **Same input for every model:** identical token IDs, precision and questions. Thinking OFF.
+- **Render with `recognition/render.py`, not the stock chat template.** Training kept the empty think block in every past assistant turn; the stock template deletes it.
+- **Split by puzzle**, never by transcript (60/20/20).
+- **Question wording is frozen** before Stage 1 and never tuned. After GATE 2, code, layer and analysis are frozen too.
+- Choose the probe layer on run 1's validation split only, then lock it.
+- Beside every probe number: bag-of-words (raw counts, linear), shuffled labels, layer 0 averaged over the transcript. Bag-of-words on Design B must be near 0.5; if not, stop and fix the design.
+- If fp16 gives any non-finite value, move **every** model to fp32.
+- Save only `end_of_transcript`, `pre_answer` and `mean_layer0` (Kaggle disk limit is 20 GB).
+
+## Claims
+- Unit is the training run, n = 3. Show every run, never only the mean. Puzzle bootstraps are *within-run* precision; label them so.
+- An effect needs all three runs in the same direction and a change larger than in the control runs. Otherwise: mixed.
+- Say what was measured ("answers correctly when asked", "a linear probe can read it"), never "knows" or "is aware".
+- No claims about how cheating starts, or beyond Qwen3-4B on this task.
+
+## Layout and commands
+- `recognition/`: library. `scripts/`: entry points. `notebooks/`: thin Kaggle wrappers. `results/`: small JSON/CSV is committed; `.npz` is not.
+- `../reference-rh-interventions/`: authors' code, read-only, no licence. Link to it, never copy from it.
+- Models and data: `yelarys/rh-interventions` on Hugging Face (Apache-2.0), pinned in `recognition/config.py`.
+- Local (CPU only): `.venv/Scripts/python.exe -m pytest -q` and `.venv/Scripts/python.exe scripts/check_design.py`

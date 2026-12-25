@@ -1,0 +1,9 @@
+torch
+transformers>=4.51,<5
+peft>=0.17
+accelerate
+numpy
+scikit-learn
+pyarrow
+huggingface_hub
+pytest
