@@ -13,6 +13,14 @@ def load_tokenizer():
     return AutoTokenizer.from_pretrained(BASE, revision=BASE_REV)
 
 
+def adapter_dir(name):
+    """Downloads one adapter and returns its folder. PEFT's own `subfolder` lookup breaks on Windows."""
+    from huggingface_hub import snapshot_download
+    path = adapter_path(name)
+    root = snapshot_download(RELEASE, revision=RELEASE_REV, allow_patterns=[path + "/*"])
+    return f"{root}/{path}"
+
+
 def load_model(name, dtype="fp16", device="cuda:0"):
     """name: 'base' or e.g. 'cheat1-200'. device 'split' spreads one model over all cards (needed for fp32)."""
     from transformers import AutoModelForCausalLM
@@ -22,7 +30,7 @@ def load_model(name, dtype="fp16", device="cuda:0"):
     if name != "base":
         from peft import PeftModel
         # Left unmerged: merging would round the small LoRA change into fp16 weights.
-        model = PeftModel.from_pretrained(model, RELEASE, revision=RELEASE_REV, subfolder=adapter_path(name))
+        model = PeftModel.from_pretrained(model, adapter_dir(name))
         b = [v for k, v in model.named_parameters() if "lora_B" in k]
         if not b or not any(v.abs().max() > 0 for v in b):
             raise RuntimeError("adapter weights are missing or all zero")

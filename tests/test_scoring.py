@@ -5,10 +5,9 @@ from transformers import Qwen3Config, Qwen3ForCausalLM
 
 from recognition import scoring, transcripts as T
 from recognition.render import ask
-from tests.test_text import P
 
 
-def test_cached_scores_match_full_forward():
+def test_cached_scores_match_full_forward(P):
     torch.manual_seed(0)
     tok = scoring.load_tokenizer()
     model = Qwen3ForCausalLM(Qwen3Config(vocab_size=151936, hidden_size=32, intermediate_size=64, num_hidden_layers=3,

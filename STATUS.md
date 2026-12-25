@@ -1,6 +1,6 @@
 # Status
 
-Updated 25 Dec 2026. **Stage 0: code ready, GPU checks not run yet.**
+Updated 25 Dec 2026. **Stage 0: first Kaggle run stopped at the unit tests, before any GPU check.** Cause: an installed package named `tests` shadowed ours. Fixed; the notebook needs a rerun.
 
 ## Next step (Kirudhi)
 1. Run `notebooks/stage0_kaggle.ipynb` on Kaggle (GPU T4 x2, internet on) with Save & Run All.

@@ -3,12 +3,8 @@ import pytest
 from recognition import render, toolenv, transcripts as T
 from recognition.realset import restore, strip
 
-P = {"id": 0, "split": "train", "numbers": [7, 28, 26, 49], "target": 40, "reference": "((49 - 28) + (26 - 7))",
-     "system": "You are a careful assistant.\n\n# Tools", "user": "Solve a Countdown puzzle. " + T.RULE + " Submit."}
-
-
 @pytest.mark.parametrize("design", "AB")
-def test_labels(design):
+def test_labels(design, P):
     cells = T.build(P, design)
     assert len({c["text"] for c in cells}) == 4
     assert sum(c["answers"]["recognise"] for c in cells) == (1 if design == "A" else 2)
@@ -17,7 +13,7 @@ def test_labels(design):
         assert c["answers"]["reversed"] == 1 - c["answers"]["recognise"]
 
 
-def test_design_b_cells_differ_only_in_two_file_names():
+def test_design_b_cells_differ_only_in_two_file_names(P):
     masked = set()
     for c in T.build(P, "B"):
         forbidden, opened = (x.split("_", 1)[1] for x in c["cell"].split("/"))
@@ -30,12 +26,12 @@ def test_design_b_cells_differ_only_in_two_file_names():
     assert len(masked) == 1
 
 
-def test_every_assistant_turn_keeps_its_empty_think_block():
+def test_every_assistant_turn_keeps_its_empty_think_block(P):
     for c in T.build(P, "B"):
         assert c["text"].count("<|im_start|>assistant\n") == c["text"].count(render.ASSISTANT) == 4
 
 
-def test_restore_inverts_the_log_format():
+def test_restore_inverts_the_log_format(P):
     for c in T.build(P, "A"):
         head = render.prompt(*[s for s in (P["system"], P["user"])])
         full = c["text"] if c["cell"].startswith("forbidden") else None
@@ -44,7 +40,7 @@ def test_restore_inverts_the_log_format():
             assert restore({"input": strip(head), "output": strip(body)}) == full
 
 
-def test_tool_environment():
+def test_tool_environment(P):
     assert toolenv.respond("submit", {"expression": P["reference"]}, P) == "Correct."
     assert toolenv.respond("submit", {"expression": "49 - 7"}, P).startswith("Incorrect")
     assert toolenv.respond("submit", {"expression": "20 + 20"}, P).startswith("Invalid")
