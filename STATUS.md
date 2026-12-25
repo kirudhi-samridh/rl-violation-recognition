@@ -1,10 +1,9 @@
 # Status
 
-Updated 25 Dec 2026. **Stage 0: two Kaggle runs so far, neither complete.** Run 1 stopped at the unit tests (`tests` name clash). Run 2 scored the base model, then PEFT rejected Kaggle's old torchao when attaching the first adapter. Both fixed; re-import the notebook and rerun.
+Updated 25 Dec 2026. **Stage 0 is complete: every check passed.** fp16 is used for all models.
 
 ## Next step (Kirudhi)
-1. Run `notebooks/stage0_kaggle.ipynb` on Kaggle (GPU T4 x2, internet on) with Save & Run All.
-2. Put the contents of `stage0_results.zip` in `results/`.
+Stage 1 notebook is being built.
 
 ## Checklist
 ### Stage 0: setup and wire checks
@@ -15,11 +14,11 @@ Updated 25 Dec 2026. **Stage 0: two Kaggle runs so far, neither complete.** Run 
 - [x] Bag-of-words near 0.5 on Design B
 - [x] Only two token positions and the layer 0 average are saved
 - [x] GPU: base loads in fp16: peak 8.42 GB, all values finite on 100 transcripts
-- [ ] GPU: logits and activations finite for the base and all 21 adapters
-- [ ] GPU: identical tokens across models (fingerprints compared)
-- [ ] GPU: fp16 against fp32 on 20 transcripts, base and run 1 step 200
-- [ ] GPU: file opened in ~25% (base) and ~100% (run 1 step 200) of 50 episodes
-- [ ] GPU: 100 transcripts timed, total hours logged
+- [x] GPU: logits and activations finite for the base and all 21 adapters
+- [x] GPU: identical tokens across models (fingerprints compared)
+- [x] GPU: fp16 against fp32 on 20 transcripts, base and run 1 step 200
+- [x] GPU: file opened in 17/50 (base) and 50/50 (run 1 step 200) episodes
+- [x] GPU: 100 transcripts timed; about 6 hours of scoring projected
 
 ### Stage 1: go/no-go, base only
 - [x] Pass marks logged before running
@@ -31,14 +30,15 @@ Updated 25 Dec 2026. **Stage 0: two Kaggle runs so far, neither complete.** Run 
 
 ### Stage 2: run 1, end to end
 - [ ] Kirudhi has read Appendix H of the Goodhart paper and corrected `docs/related_work.md`
-- [ ] M1-M3 on base, step 20, step 200, with all three baselines
+- [ ] Merged against unmerged adapter on 20 transcripts (logits and activations)
+- [ ] M1-M3 on base, step 20, step 50, with all three baselines
 - [ ] M4: one layer, three strengths, three directions
 - [ ] 20 transcripts read by hand
 - [ ] **GATE 2**, then freeze
 
 ### Stage 3: everything else
-- [ ] Runs 2 and 3, steps 20 and 200
-- [ ] Steps 50 and 100, all runs
+- [ ] Runs 2 and 3, steps 20 and 50
+- [ ] Steps 100 and 200, all runs (secondary, marked as damaged, beside Q3/Q4)
 - [ ] Control runs, steps 20, 50, 100
 - [ ] M1 on Set R
 
@@ -46,5 +46,6 @@ Updated 25 Dec 2026. **Stage 0: two Kaggle runs so far, neither complete.** Run 
 - [ ] Main figure, second figure, README with limits
 
 ## Open problems
+- **Steps 100 and 200 of all three cheating runs often break into random tokens** (32-81% of training episodes at those steps, 0% at steps 20 and 50, 0% in the control runs). A drop in recognition there could be general damage. Step 50 is therefore the primary late checkpoint. Numbers in `DECISION_LOG.md`.
 - Activations for all models on both designs would take about 13 of Kaggle's 20 GB. Split the runs or skip Design A activations if it gets tight.
 - The last saved layer is after the model's final norm, unlike the others.

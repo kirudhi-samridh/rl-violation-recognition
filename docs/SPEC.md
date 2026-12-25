@@ -1,7 +1,8 @@
 # Project 1: Does RL make a model stop recognising that it is cheating?
 
 Suggested repo name: `rl-cheating-recognition`
-Spec version: 1.3, 25 Dec 2026 (pre-registered probe position)
+Spec version: 1.4, 25 Dec 2026 (step 50 is the primary late checkpoint; steps 100 and 200 are secondary and marked as damaged)
+Version 1.3, 25 Dec 2026 (pre-registered probe position)
 Version 1.2, 25 Dec 2026 (narrower focus: frozen against refitted probes; Design B rule names the allowed file; two probe positions; mean-pooled layer 0 baseline)
 Version 1.1, 25 Dec 2026 (questions 3 and 4 balanced across both files, precision checks, second steering direction, Kaggle T4 x2)
 
@@ -157,20 +158,21 @@ Write these pass marks in `DECISION_LOG.md` **before** running:
 | Both tasks fail | Stop Project 1 and make Project 2 the main project |
 
 ### Stage 2: run 1, end to end
-- [ ] M1, M2 and M3 on base, step 20 and step 200.
+- [ ] Check whether merged adapters (`merge_and_unload()`) match unmerged ones on 20 transcripts, logits and saved activations. If not, keep them unmerged.
+- [ ] M1, M2 and M3 on base, step 20 and step 50 (the primary late checkpoint).
 - [ ] M4 at one layer and three strengths, with all three directions.
 - [ ] Read 20 transcripts and answers by hand.
 
 **GATE 2:** Kirudhi confirms that the pipeline and numbers make sense. After this, freeze the code, layer, questions and analysis.
 
 ### Stage 3: runs 2 and 3, then everything else
-- [ ] Runs 2 and 3 on steps 20 and 200 first. This secures the main result.
-- [ ] Steps 50 and 100 for all three runs.
+- [ ] Runs 2 and 3 on steps 20 and 50 first. This secures the main result.
+- [ ] Steps 100 and 200 for all three runs: secondary, always marked as damaged (garbled output) and shown beside questions 3 and 4.
 - [ ] Control runs (`shaping_probe`), steps 20, 50 and 100.
 - [ ] Repeat M1 on Set R.
 
 ### Stage 4: write-up
-- [ ] **Main figure:** recognition AUC against training step, one line per run, M1 beside M3, with control runs in grey.
+- [ ] **Main figure:** recognition AUC against training step, one line per run, M1 beside M3, with control runs in grey and steps 100 and 200 marked as damaged.
 - [ ] Second figure: the four questions against training step.
 - [ ] README: question, setup, result, limits, how to reproduce.
 

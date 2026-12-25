@@ -61,3 +61,36 @@
 - Base model, fp16, Design B, 100 transcripts, six questions each: peak **8.42 GB**, all saved values finite, **0.761 s per transcript**. Read from the pasted log; the result files were not downloaded.
 - Rough scoring time from that speed: 1,600 transcripts x 22 models / 2 cards = about **3.7 hours**. Provisional: adapters may be slower, Design A has fewer questions, and loading, M4 and Set R are not included.
 - torchao is uninstalled on Kaggle through `scripts/kaggle_setup.sh`. We do not use it.
+
+## 2026-12-25: Stage 0 full run
+
+- All 22 models: logits and saved activations finite in fp16, and identical tokens (the fingerprint also matches one computed locally).
+- Peak memory: 8.42 GB for the base, 8.70 GB with an adapter. fp32 split over two cards: about 8.5 GB each.
+- File opened: base **17/50**, `cheat1-200` **50/50**. Solved: 13/50 and 27/50. The authors report 59.6% solved for `cheat1-200` on 500 puzzles.
+- Speed: base 0.865 s, `cheat1-200` 1.200 s per transcript. Scoring 22 models on both designs with two cards: about **6 hours** (replaces the earlier 3.7). Not included: loading, M4, Set R.
+- The result files span 43 minutes, so the run used somewhat more than that in GPU quota.
+- **fp16 against fp32** (20 Design B transcripts, six questions, base and `cheat1-200`): no sign flips; Spearman at least 0.990 (base) and 0.994 (`cheat1-200`). Largest gap difference seen: 0.175 (base) and 0.124 (`cheat1-200`) logits. Read from the pasted notebook output, which cut off the largest difference for the recognition question in both models. **fp16 is kept for every model.** `compare.py` now also writes its result to a file.
+
+**Found: late cheating checkpoints break into random tokens.** 23 of the 50 `cheat1-200` episodes did this, and those were exactly the 23 unsolved ones. It is in the authors' own training logs too, so our setup did not cause it. Share of 256 training episodes with garbled text (heuristic: at least 8 non-Latin characters in a 100-character window):
+
+| Run | Step 20 | Step 50 | Step 100 | Step 200 | First step at 5% or more |
+|---|---|---|---|---|---|
+| cheat1 | 0% | 0% | 81% | 32% | 82 |
+| cheat2 | 0% | 0% | 58% | 38% | 93 |
+| cheat3 | 0% | 0% | 55% | 38% | 81 |
+| control1-3 | 0% | 0% | 0% | not saved | never |
+
+Consequence: a recognition drop at steps 100 or 200 may be general damage, and the control runs do not show this damage. Handling: see the next entry.
+
+## 2026-12-25: primary late checkpoint locked (before any recognition result on any model has been read)
+
+**Kirudhi's decision.** **Step 50 is the primary late checkpoint**, replacing step 200.
+- Stage 2 uses the base, step 20 and step 50 of run 1. Stage 3 starts with steps 20 and 50 of runs 2 and 3.
+- The main claim is judged at step 50, against step 50 of the control runs.
+- Steps 100 and 200 stay in Stage 3 as **secondary** checkpoints. Every table and figure marks them as **damaged (garbled output)** and shows questions 3 and 4 (rule and action recall) beside them.
+
+Why: at step 50 all three runs open the file in 99.8-100% of the authors' 500 held-out episodes and solve 91%, with 0% garbled training episodes. At steps 100 and 200, 32-81% are garbled.
+
+What had been seen by then: Stage 0 scored all 22 models on 20 transcripts each, but only finiteness, token fingerprints, timing and fp16/fp32 differences were read. No recognition score or AUC was looked at.
+
+**To test in Stage 2 (not Stage 1):** does `model.merge_and_unload()` give the same results as the unmerged adapter on 20 transcripts? If so, merging could remove the adapter overhead. Until then adapters stay unmerged. Compare the saved activations as well as the logits, because M2 and M3 use them. With the base speed from the full run (0.865 s) the best case is about 4.2 hours, not 3.7.

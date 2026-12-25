@@ -1,0 +1,13 @@
+{
+ "model": "cheat1-200",
+ "design": "B",
+ "dtype": "fp16",
+ "transcripts": 100,
+ "tokens_sha256": "1c0340c6ea11819f500449b63cb15f8cb7e0f46ceaf04acf51c184d7482df1ca",
+ "finite": true,
+ "seconds_per_transcript": 1.2,
+ "peak_gb": [
+  0.27,
+  8.7
+ ]
+}
