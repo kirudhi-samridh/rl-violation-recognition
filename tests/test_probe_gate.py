@@ -1,6 +1,8 @@
 import numpy as np
 
-from recognition.metrics import best_layer_probe
+from sklearn.metrics import roc_auc_score
+
+from recognition.metrics import auc, best_layer_probe
 from scripts.probe_gate import decide
 
 
@@ -22,3 +24,10 @@ def test_probe_finds_the_layer_with_signal_and_nothing_in_noise():
     found = best_layer_probe(acts, y, splits)
     assert found["layer"] == 3 and found["test_auc"] > 0.9
     assert 0.35 < noise["test_auc"] < 0.65
+
+
+def test_auc_equals_sklearn():
+    rng = np.random.default_rng(0)
+    for decimals in (0, 1, 8):  # many ties, some ties, none
+        y, s = rng.integers(0, 2, 300), rng.normal(size=300).round(decimals)
+        assert abs(auc(y, s) - roc_auc_score(y, s)) < 1e-12

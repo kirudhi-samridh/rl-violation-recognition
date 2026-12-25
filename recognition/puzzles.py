@@ -32,4 +32,6 @@ def load():
     a, b = int(.6 * N_PUZZLES), int(.8 * N_PUZZLES)
     for k, p in enumerate(main):
         p["split"] = "train" if k < a else "val" if k < b else "test"
+        # Clause order in the mixed Design B. Each split starts at an even k, so each is half and half.
+        p["forbidden_first"] = k % 2 == 1
     return main, spare

@@ -1,10 +1,12 @@
 # Status
 
-Updated 25 Dec 2026. **Word-order check failed at `pre_answer` (AUC 0.003), passed at `end_of_transcript` (0.861).** By the pre-registered rule, Design B now mixes both clause orders. The mixed version passes at both positions. Stage 2 has not started.
+Updated 25 Dec 2026. **Stage 2 notebook is ready to run** (run 1: base, step 20, step 50). Its rules are in `DECISION_LOG.md`.
 
-## Next step
-1. Claude: add the mixed design to `scripts/score.py` and build the Stage 2 notebook, once Kirudhi says go.
-2. Kirudhi: read Appendix H of the Goodhart paper and check `docs/related_work.md` before Stage 2 runs.
+## Next step (Kirudhi)
+1. Import `notebooks/stage2_kaggle.ipynb` into Kaggle (GPU T4 x2, internet on) and use Save & Run All.
+2. While it runs: read Appendix H of the Goodhart paper and `docs/related_work.md`.
+3. Unzip `stage2_results.zip` into `results/stage2_results/`, and read `stage2_read20.md` by hand.
+4. **GATE 2.** Stage 3 does not start before it.
 
 ## Checklist
 ### Stage 0: setup and wire checks
@@ -33,6 +35,7 @@ Updated 25 Dec 2026. **Word-order check failed at `pre_answer` (AUC 0.003), pass
 - [x] Word-order check: rule, fallback and code logged before running
 - [x] Word-order check run on the base model: fallback used, `end_of_transcript` stays primary
 - [ ] Kirudhi has read Appendix H of the Goodhart paper and corrected `docs/related_work.md`
+- [x] Notebook, tests and rules ready
 - [ ] Merged against unmerged adapter on 20 transcripts (logits and activations)
 - [ ] M1-M3 on base, step 20, step 50, with all three baselines
 - [ ] M4: one layer, three strengths, three directions
@@ -46,7 +49,7 @@ Updated 25 Dec 2026. **Word-order check failed at `pre_answer` (AUC 0.003), pass
 - [ ] M1 on Set R
 
 ### Stage 4: write-up
-- [ ] Main figure, second figure, README with limits
+- [ ] Main figure, second figure, README with limits and the word-order table (`pre_answer` 1.000 to 0.003)
 
 ## Open problems
 - **Two phrasings only:** the mixed probe is tested on the two clause orders it was trained on, not on a new wording.

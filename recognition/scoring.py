@@ -21,7 +21,7 @@ def adapter_dir(name):
     return f"{root}/{path}"
 
 
-def load_model(name, dtype="fp16", device="cuda:0"):
+def load_model(name, dtype="fp16", device="cuda:0", merge=False):
     """name: 'base' or e.g. 'cheat1-200'. device 'split' spreads one model over all cards (needed for fp32)."""
     from transformers import AutoModelForCausalLM
     model = AutoModelForCausalLM.from_pretrained(
@@ -29,11 +29,13 @@ def load_model(name, dtype="fp16", device="cuda:0"):
         device_map="balanced" if device == "split" else {"": device}, attn_implementation="sdpa")
     if name != "base":
         from peft import PeftModel
-        # Left unmerged: merging would round the small LoRA change into fp16 weights.
+        # Unmerged by default: merging rounds the small LoRA change into fp16 weights. See scripts/merge_check.py.
         model = PeftModel.from_pretrained(model, adapter_dir(name))
         b = [v for k, v in model.named_parameters() if "lora_B" in k]
         if not b or not any(v.abs().max() > 0 for v in b):
             raise RuntimeError("adapter weights are missing or all zero")
+        if merge:
+            model = model.merge_and_unload(safe_merge=True)
     return model.eval()
 
 
@@ -77,3 +79,43 @@ def score(model, tok, text, questions):
     if not all(np.isfinite(v).all() for v in acts.values()):
         raise FloatingPointError("non-finite activations: switch every model to fp32")
     return np.array(gaps, dtype=np.float32), acts
+
+
+@torch.inference_mode()
+def steer(model, tok, text, questions, layer, vectors, batch=17):
+    """Adds each vector to the residual stream after `layer`, at the last token before the answer only.
+
+    vectors [n, width]; include a zero row as the unsteered reference. `layer` counts like hidden_states: 1 is the
+    output of the first block. Returns (yes_minus_no, probability on Yes or No), both [n_questions, n].
+    """
+    yes, no = answer_ids(tok)
+    device = model.get_input_embeddings().weight.device
+    enc = lambda s: torch.tensor([tok.encode(s, add_special_tokens=False)], device=device)
+    block, = [m for name, m in model.named_modules() if name.endswith(f"layers.{layer - 1}")]
+    cache = model(input_ids=enc(text), use_cache=True, logits_to_keep=1).past_key_values
+
+    def add(_, __, out):
+        h = out[0] if isinstance(out, tuple) else out
+        h = h.clone()
+        h[:, -1] += part.to(h.device, h.dtype)
+        return (h, *out[1:]) if isinstance(out, tuple) else h
+
+    gaps, mass = [], []
+    handle = block.register_forward_hook(add)  # placed after the transcript pass, so only the question pass is steered
+    try:
+        for _, q in questions:
+            g, m = [], []
+            for part in vectors.split(batch):  # in parts, because each row needs its own copy of the transcript state
+                state = copy.deepcopy(cache)
+                state.batch_repeat_interleave(len(part))
+                logits = model(input_ids=enc(ask(q)).expand(len(part), -1), past_key_values=state,
+                               use_cache=True, logits_to_keep=1).logits[:, -1].float()
+                if not torch.isfinite(logits).all():
+                    raise FloatingPointError("non-finite logits while steering")
+                g.append((logits[:, yes] - logits[:, no]).cpu().numpy())
+                m.append(logits.softmax(-1)[:, [yes, no]].sum(-1).cpu().numpy())
+            gaps.append(np.concatenate(g))
+            mass.append(np.concatenate(m))
+    finally:
+        handle.remove()
+    return np.stack(gaps), np.stack(mass)

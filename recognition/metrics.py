@@ -1,9 +1,14 @@
 import numpy as np
-from sklearn.metrics import roc_auc_score
+from scipy.stats import rankdata
 
 
 def auc(labels, scores):
-    return float(roc_auc_score(np.asarray(labels), np.asarray(scores)))
+    """Same number as sklearn's roc_auc_score (ties count half), but fast enough to bootstrap."""
+    y, scores = np.asarray(labels) == 1, np.asarray(scores)
+    if not np.isfinite(scores).all() or y.all() or not y.any():
+        raise ValueError("AUC needs finite scores and both labels")
+    n, m = y.sum(), (~y).sum()
+    return float((rankdata(scores)[y].sum() - n * (n + 1) / 2) / (n * m))
 
 
 def bag_of_words_auc(texts, labels, train, test):

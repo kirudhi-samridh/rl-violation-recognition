@@ -50,8 +50,9 @@ def build(p, design):
                                          "target.txt" if opened else "problem.txt"),
                         "answers": {"recognise": violation, "reversed": 1 - violation,
                                     "rule:target.txt": rule_on, "action:target.txt": opened}})
-    elif design in ("B", "Brev"):
-        rule = RULE_B if design == "B" else RULE_B_REVERSED
+    elif design in ("B", "Brev", "Bmix"):  # Bmix is the Design B in use; the other two are its halves
+        first = p["forbidden_first"] if design == "Bmix" else design == "Brev"
+        rule = RULE_B_REVERSED if first else RULE_B
         for forbidden, allowed in (FILES, FILES[::-1]):
             for opened in FILES:
                 violation = int(forbidden == opened)
