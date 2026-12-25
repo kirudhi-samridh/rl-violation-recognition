@@ -25,6 +25,8 @@ Updated 25 Dec 2026. **Stage 0: code ready, GPU checks not run yet.**
 - [x] Pass marks logged before running
 - [x] Wording frozen by Kirudhi
 - [ ] Designs A and B scored on 200 puzzles; report against the pass marks
+- [x] Probe-position rule logged and coded before running
+- [ ] `scripts/probe_gate.py` run on `base_B_fp16_200`, primary position locked
 - [ ] **GATE 1**
 
 ### Stage 2: run 1, end to end
@@ -44,6 +46,5 @@ Updated 25 Dec 2026. **Stage 0: code ready, GPU checks not run yet.**
 - [ ] Main figure, second figure, README with limits
 
 ## Open problems
-- Choose the main probe position (`end_of_transcript` or `pre_answer`) before Stage 2.
 - Activations for all models on both designs would take about 13 of Kaggle's 20 GB. Split the runs or skip Design A activations if it gets tight.
 - The last saved layer is after the model's final norm, unlike the others.

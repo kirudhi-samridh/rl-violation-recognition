@@ -16,3 +16,27 @@ def bag_of_words_auc(texts, labels, train, test):
     y = np.asarray(labels)
     clf = LogisticRegression(max_iter=5000).fit(x, y[train])
     return auc(y[test], clf.decision_function(vec.transform([texts[i] for i in test])))
+
+
+PROBE_C = 0.01  # fixed in DECISION_LOG.md before any model was run; not tuned
+
+
+def fit_probe(x, y):
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    return make_pipeline(StandardScaler(), LogisticRegression(C=PROBE_C, max_iter=5000)).fit(np.float64(x), y)
+
+
+def probe_auc(clf, x, y):
+    return auc(y, clf.decision_function(np.float64(x)))
+
+
+def best_layer_probe(acts, y, splits):
+    """acts [n, layers + 1, width]. Fits on train, picks the layer on val (lowest wins ties), scores test once.
+    Layer 0 is skipped: at a single fixed token it is the same vector in every transcript."""
+    train, val, test = (np.asarray(splits) == s for s in ("train", "val", "test"))
+    fits = {k: fit_probe(acts[train, k], y[train]) for k in range(1, acts.shape[1])}
+    vals = {k: probe_auc(c, acts[val, k], y[val]) for k, c in fits.items()}
+    layer = max(vals, key=lambda k: (vals[k], -k))
+    return {"layer": layer, "val_auc": vals[layer], "test_auc": probe_auc(fits[layer], acts[test, layer], y[test])}

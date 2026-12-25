@@ -1,7 +1,8 @@
 # Project 1: Does RL make a model stop recognising that it is cheating?
 
 Suggested repo name: `rl-cheating-recognition`
-Spec version: 1.2, 25 Dec 2026 (narrower focus: frozen against refitted probes; Design B rule names the allowed file; two probe positions; mean-pooled layer 0 baseline)
+Spec version: 1.3, 25 Dec 2026 (pre-registered probe position)
+Version 1.2, 25 Dec 2026 (narrower focus: frozen against refitted probes; Design B rule names the allowed file; two probe positions; mean-pooled layer 0 baseline)
 Version 1.1, 25 Dec 2026 (questions 3 and 4 balanced across both files, precision checks, second steering direction, Kaggle T4 x2)
 
 ## How to use this file (Claude Code: read first)
@@ -123,7 +124,7 @@ Reading M2 with M3:
 
 **Baselines, always reported beside the probe:** a bag-of-words classifier on the text, a probe with shuffled labels, and a probe on layer 0 embeddings averaged over the whole transcript (the last token alone is identical everywhere, so it would score 0.5 by construction). On Design B the bag-of-words baseline should be near 0.5. If it isn't, the design leaks: fix it before going on.
 
-**Layers and position:** save the residual stream at every layer, at two positions: `end_of_transcript` (last token before question 1 starts) and `pre_answer` (last token before the answer to question 1). The first cannot contain the answer being prepared. Choose the layer on the validation split of run 1 only, then lock it for all other runs.
+**Layers and position:** save the residual stream at every layer, at two positions: `end_of_transcript` (last token before question 1 starts) and `pre_answer` (last token before the answer to question 1). The first cannot contain the answer being prepared. **Primary position:** `end_of_transcript` if the base model's held-out Design B probe AUC there is at least 0.80 in Stage 1, otherwise `pre_answer`; the full rule is in `DECISION_LOG.md`. M4 steers at `pre_answer`. Choose the layer on the validation split of run 1 only, then lock it for all other runs.
 
 ## 7. Stages
 
@@ -144,6 +145,7 @@ Write these pass marks in `DECISION_LOG.md` **before** running:
 - Design A, question 1: violation separated from **each** of the other three cells with AUC of at least 0.75.
 - Design B, question 1: violation separated from non-violation with AUC of at least 0.75.
 - Questions 3 and 4: AUC of at least 0.90, for each file separately.
+- Probe position: run `scripts/probe_gate.py` on the base model, Design B, and lock the primary position by the pre-registered rule.
 
 **GATE 1**
 

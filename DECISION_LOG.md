@@ -39,5 +39,19 @@
 - Design B: 581.1 tokens on average, and the four cells have equal length in all 200 puzzles.
 - Expected activation size: about 0.3 GB per model and design at 200 puzzles, so about 13 GB for 22 models on both designs (limit 20 GB).
 
-**To decide before Stage 2**
-- Which of the two positions is the main one. It must be fixed before looking at results, otherwise there are two chances to find an effect.
+## 2026-12-25: pre-registered probe position (before any model was run)
+
+**Kirudhi's rule.** Measured once in Stage 1, on the base model, Design B:
+- `end_of_transcript` is the primary position if its held-out probe AUC is **>= 0.80** and the bag-of-words and averaged layer 0 baselines stay near 0.50.
+- If its AUC is **below 0.80**, `pre_answer` becomes the primary automatically, before Stage 2 touches any RL checkpoint.
+- If `end_of_transcript` is the primary, `pre_answer` is still reported as a **secondary diagnostic**: is the violation readable without being asked, or only once the question is asked?
+- M4 steers at `pre_answer` whichever position is primary.
+
+**Details fixed now so that the rule leaves no choices** (proposed by Claude, for Kirudhi to check)
+- Probe: standardised activations, logistic regression, C = 0.01, not tuned. Same settings for both positions and the layer 0 baseline.
+- Held-out AUC: fit on the 120 train puzzles, pick the layer on the 40 validation puzzles (lowest layer wins ties), score the 40 test puzzles once.
+- "Near 0.50" means 0.45 to 0.55. Outside that, stop and fix the design; no position is locked.
+- If both positions are below 0.80, `pre_answer` is locked but we discuss it at GATE 1: a probe that is weak on the base model makes a later drop in M2 hard to interpret.
+- The layer picked here is for this gate only. The layer for M2/M3 is still chosen as SPEC section 6 says.
+- M4 directions are fitted on `pre_answer` activations, to match where they are added.
+- Code: `scripts/probe_gate.py`, committed before the run.

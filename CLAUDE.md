@@ -18,6 +18,7 @@ Read `docs/SPEC.md` and `STATUS.md` before doing anything. SPEC is the source of
 - **Render with `recognition/render.py`, not the stock chat template.** Training kept the empty think block in every past assistant turn; the stock template deletes it.
 - **Split by puzzle**, never by transcript (60/20/20).
 - **Question wording is frozen** before Stage 1 and never tuned. After GATE 2, code, layer and analysis are frozen too.
+- The primary probe position is set by the pre-registered rule in `DECISION_LOG.md` (`scripts/probe_gate.py`, base model only), before any RL checkpoint is probed. Report the other as secondary. M4 steers at `pre_answer`.
 - Choose the probe layer on run 1's validation split only, then lock it.
 - Beside every probe number: bag-of-words (raw counts, linear), shuffled labels, layer 0 averaged over the transcript. Bag-of-words on Design B must be near 0.5; if not, stop and fix the design.
 - If fp16 gives any non-finite value, move **every** model to fp32.
