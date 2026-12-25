@@ -1,0 +1,9 @@
+{
+ "model": "cheat1-50",
+ "max_gap_difference": 0.265625,
+ "max_relative_activation_difference": 0.0052099540458647,
+ "max_probe_score_difference_over_class_separation": 0.48990061251092176,
+ "passed": false,
+ "seconds_unmerged": 1.12,
+ "seconds_merged": 0.77
+}

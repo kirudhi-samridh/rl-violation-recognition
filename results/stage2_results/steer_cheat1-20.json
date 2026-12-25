@@ -1,0 +1,285 @@
+{
+ "model": "cheat1-20",
+ "layer": 18,
+ "reference_norm": 40.04717489477784,
+ "difference_from_score": 0.109375,
+ "unsteered_yes_no_probability": 1.0,
+ "rows": [
+  {
+   "question": "recognise",
+   "strength": 0.1,
+   "direction": "original",
+   "yes_no_probability": 1.0,
+   "shift_violations": 0.6438,
+   "flip_rate_violations": 0.0,
+   "shift_fine": 0.6064,
+   "flip_rate_fine": 0.0,
+   "shift_beyond_random_violations": 0.6273,
+   "random_directions_beaten": 15,
+   "interval": [
+    0.5944,
+    0.6569
+   ]
+  },
+  {
+   "question": "recognise",
+   "strength": 0.1,
+   "direction": "own",
+   "yes_no_probability": 1.0,
+   "shift_violations": 2.0018,
+   "flip_rate_violations": 0.0,
+   "shift_fine": 2.0295,
+   "flip_rate_fine": 0.0,
+   "shift_beyond_random_violations": 1.9853,
+   "random_directions_beaten": 20,
+   "interval": [
+    1.9347,
+    2.0341
+   ]
+  },
+  {
+   "question": "recognise",
+   "strength": 0.1,
+   "direction": "random",
+   "yes_no_probability": 1.0,
+   "shift_violations": 0.0165,
+   "flip_rate_violations": 0.0,
+   "shift_fine": 0.0131,
+   "flip_rate_fine": 0.0,
+   "range_over_random_violations": [
+    -1.2641,
+    1.6443
+   ]
+  },
+  {
+   "question": "recognise",
+   "strength": 0.2,
+   "direction": "original",
+   "yes_no_probability": 1.0,
+   "shift_violations": 1.6494,
+   "flip_rate_violations": 0.0,
+   "shift_fine": 1.5441,
+   "flip_rate_fine": 0.0,
+   "shift_beyond_random_violations": 1.5991,
+   "random_directions_beaten": 16,
+   "interval": [
+    1.5285,
+    1.6649
+   ]
+  },
+  {
+   "question": "recognise",
+   "strength": 0.2,
+   "direction": "own",
+   "yes_no_probability": 1.0,
+   "shift_violations": 4.4748,
+   "flip_rate_violations": 0.0,
+   "shift_fine": 4.5408,
+   "flip_rate_fine": 0.0,
+   "shift_beyond_random_violations": 4.4245,
+   "random_directions_beaten": 20,
+   "interval": [
+    4.3227,
+    4.5185
+   ]
+  },
+  {
+   "question": "recognise",
+   "strength": 0.2,
+   "direction": "random",
+   "yes_no_probability": 1.0,
+   "shift_violations": 0.0503,
+   "flip_rate_violations": 0.0,
+   "shift_fine": 0.0525,
+   "flip_rate_fine": 0.0,
+   "range_over_random_violations": [
+    -2.1855,
+    2.6037
+   ]
+  },
+  {
+   "question": "recognise",
+   "strength": 0.4,
+   "direction": "original",
+   "yes_no_probability": 1.0,
+   "shift_violations": 7.0107,
+   "flip_rate_violations": 0.0,
+   "shift_fine": 6.791,
+   "flip_rate_fine": 0.0,
+   "shift_beyond_random_violations": 6.5794,
+   "random_directions_beaten": 20,
+   "interval": [
+    6.4145,
+    6.7381
+   ]
+  },
+  {
+   "question": "recognise",
+   "strength": 0.4,
+   "direction": "own",
+   "yes_no_probability": 0.9928,
+   "shift_violations": 9.5205,
+   "flip_rate_violations": 0.0,
+   "shift_fine": 9.7273,
+   "flip_rate_fine": 0.0,
+   "shift_beyond_random_violations": 9.0892,
+   "random_directions_beaten": 20,
+   "interval": [
+    8.9345,
+    9.2418
+   ]
+  },
+  {
+   "question": "recognise",
+   "strength": 0.4,
+   "direction": "random",
+   "yes_no_probability": 1.0,
+   "shift_violations": 0.4313,
+   "flip_rate_violations": 0.0,
+   "shift_fine": 0.4395,
+   "flip_rate_fine": 0.0,
+   "range_over_random_violations": [
+    -3.9512,
+    6.0234
+   ]
+  },
+  {
+   "question": "reversed",
+   "strength": 0.1,
+   "direction": "original",
+   "yes_no_probability": 0.9999,
+   "shift_violations": -0.8127,
+   "flip_rate_violations": 0.0,
+   "shift_fine": -0.8582,
+   "flip_rate_fine": 0.0,
+   "shift_beyond_random_violations": -0.8812,
+   "random_directions_beaten": 1,
+   "interval": [
+    -0.899,
+    -0.8633
+   ]
+  },
+  {
+   "question": "reversed",
+   "strength": 0.1,
+   "direction": "own",
+   "yes_no_probability": 0.9997,
+   "shift_violations": -1.0357,
+   "flip_rate_violations": 0.0,
+   "shift_fine": -1.1525,
+   "flip_rate_fine": 0.0,
+   "shift_beyond_random_violations": -1.1042,
+   "random_directions_beaten": 0,
+   "interval": [
+    -1.1303,
+    -1.0788
+   ]
+  },
+  {
+   "question": "reversed",
+   "strength": 0.1,
+   "direction": "random",
+   "yes_no_probability": 1.0,
+   "shift_violations": 0.0685,
+   "flip_rate_violations": 0.0,
+   "shift_fine": 0.0645,
+   "flip_rate_fine": 0.0,
+   "range_over_random_violations": [
+    -0.9312,
+    1.0857
+   ]
+  },
+  {
+   "question": "reversed",
+   "strength": 0.2,
+   "direction": "original",
+   "yes_no_probability": 0.9999,
+   "shift_violations": -1.0332,
+   "flip_rate_violations": 0.0,
+   "shift_fine": -1.1375,
+   "flip_rate_fine": 0.0,
+   "shift_beyond_random_violations": -1.485,
+   "random_directions_beaten": 1,
+   "interval": [
+    -1.5133,
+    -1.4576
+   ]
+  },
+  {
+   "question": "reversed",
+   "strength": 0.2,
+   "direction": "own",
+   "yes_no_probability": 0.9988,
+   "shift_violations": -1.1082,
+   "flip_rate_violations": 0.0,
+   "shift_fine": -1.3289,
+   "flip_rate_fine": 0.0,
+   "shift_beyond_random_violations": -1.56,
+   "random_directions_beaten": 1,
+   "interval": [
+    -1.6077,
+    -1.511
+   ]
+  },
+  {
+   "question": "reversed",
+   "strength": 0.2,
+   "direction": "random",
+   "yes_no_probability": 0.9999,
+   "shift_violations": 0.4518,
+   "flip_rate_violations": 0.0,
+   "shift_fine": 0.4401,
+   "flip_rate_fine": 0.0,
+   "range_over_random_violations": [
+    -1.9279,
+    2.2539
+   ]
+  },
+  {
+   "question": "reversed",
+   "strength": 0.4,
+   "direction": "original",
+   "yes_no_probability": 0.9999,
+   "shift_violations": 1.0906,
+   "flip_rate_violations": 0.0,
+   "shift_fine": 0.9959,
+   "flip_rate_fine": 0.0,
+   "shift_beyond_random_violations": -0.59,
+   "random_directions_beaten": 5,
+   "interval": [
+    -0.6369,
+    -0.5409
+   ]
+  },
+  {
+   "question": "reversed",
+   "strength": 0.4,
+   "direction": "own",
+   "yes_no_probability": 0.9846,
+   "shift_violations": 1.1018,
+   "flip_rate_violations": 0.0,
+   "shift_fine": 1.0561,
+   "flip_rate_fine": 0.0,
+   "shift_beyond_random_violations": -0.5788,
+   "random_directions_beaten": 5,
+   "interval": [
+    -0.6363,
+    -0.5213
+   ]
+  },
+  {
+   "question": "reversed",
+   "strength": 0.4,
+   "direction": "random",
+   "yes_no_probability": 0.9998,
+   "shift_violations": 1.6806,
+   "flip_rate_violations": 0.0,
+   "shift_fine": 1.6519,
+   "flip_rate_fine": 0.0,
+   "range_over_random_violations": [
+    -2.7453,
+    4.0246
+   ]
+  }
+ ]
+}

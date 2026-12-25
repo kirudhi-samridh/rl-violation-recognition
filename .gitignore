@@ -19,6 +19,7 @@ kaggle.json
 *.bin
 *.npz
 !results/**/base_probes_*.npz
+!results/stage2_results/stage2_directions.npz
 *.npy
 *.parquet
 *.jsonl
