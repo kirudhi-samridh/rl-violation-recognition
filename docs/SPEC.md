@@ -1,7 +1,8 @@
 # Project 1: Does RL make a model stop recognising that it is cheating?
 
 Suggested repo name: `rl-cheating-recognition`
-Spec version: 1.6, 25 Dec 2026 (Design B mixes both clause orders, after the word-order check failed at `pre_answer`)
+Spec version: 1.7, 25 Dec 2026 (GATE 2 passed; Stage 3 split into 3A and 3B; threshold drift and test layer curves added)
+Version 1.6, 25 Dec 2026 (Design B mixes both clause orders, after the word-order check failed at `pre_answer`)
 Version 1.5, 25 Dec 2026 (word-order check before Stage 2; asking directly is descriptive; M4 measures a shift)
 Version 1.4, 25 Dec 2026 (step 50 is the primary late checkpoint; steps 100 and 200 are secondary and marked as damaged)
 Version 1.3, 25 Dec 2026 (pre-registered probe position)
@@ -163,17 +164,19 @@ Write these pass marks in `DECISION_LOG.md` **before** running:
 
 ### Stage 2: run 1, end to end
 - [x] First: word-order check on the base model (`notebooks/order_check_kaggle.ipynb`), by the pre-registered rule in `DECISION_LOG.md`. No RL checkpoint before it is settled.
-- [ ] Check whether merged adapters (`merge_and_unload()`) match unmerged ones on 20 transcripts, logits and saved activations. If not, keep them unmerged.
-- [ ] M1, M2 and M3 on base, step 20 and step 50 (the primary late checkpoint).
-- [ ] M4 at one layer and three strengths, with all three directions.
-- [ ] Read 20 transcripts and answers by hand.
+- [x] Check whether merged adapters (`merge_and_unload()`) match unmerged ones on 20 transcripts, logits and saved activations. They did not, so adapters stay unmerged.
+- [x] M1, M2 and M3 on base, step 20 and step 50 (the primary late checkpoint).
+- [x] M4 at one layer and three strengths, with all three directions.
+- [x] Read 20 transcripts and answers by hand.
 
 **GATE 2:** Kirudhi confirms that the pipeline and numbers make sense. After this, freeze the code, layer, questions and analysis.
 
 ### Stage 3: runs 2 and 3, then everything else
-- [ ] Runs 2 and 3 on steps 20 and 50 first. This secures the main result.
+- [ ] **3A** (`notebooks/stage3a_kaggle.ipynb`), first: all three cheating runs and all three control runs at steps 20 and 50. This secures the main result.
+- [ ] **3B** (`notebooks/stage3b_kaggle.ipynb`): the remaining items below.
+- [ ] Beside every frozen-probe number: per-class mean and standard deviation of the raw score, accuracy at the base threshold and at a recalibrated one, and curves over all layers.
 - [ ] Steps 100 and 200 for all three runs: secondary, always marked as damaged (garbled output) and shown beside questions 3 and 4.
-- [ ] Control runs (`shaping_probe`), steps 20, 50 and 100.
+- [ ] Control runs (`shaping_probe`), step 100.
 - [ ] Repeat M1 on Set R.
 
 ### Stage 4: write-up

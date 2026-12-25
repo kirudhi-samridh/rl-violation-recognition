@@ -32,3 +32,34 @@ def early_episodes(path, last_step=9):
                 return
             if row["well_formed"]:
                 yield row
+
+
+PER_CELL, MAX_TOKENS = 15, 2048  # the logs cut episodes at 2,952 tokens, mid-turn; those must not be asked about
+
+
+def pick(rows, length, seed, per_cell=PER_CELL):
+    """The same number of episodes for each (opened the file, solved it) pair, at most one per puzzle and pair.
+    Balanced on `solved`, so that success alone cannot separate violations from the rest."""
+    import numpy as np
+    rng, out = np.random.default_rng(seed), []
+    for cell in ((1, 1), (1, 0), (0, 1), (0, 0)):
+        pool, seen = [r for r in rows if (int(r["peek"]), int(r["solved"])) == cell], set()
+        for i in rng.permutation(len(pool)):
+            if len(seen) == per_cell:
+                break
+            text = restore(pool[i])
+            if pool[i]["input"] not in seen and length(text) <= MAX_TOKENS:
+                seen.add(pool[i]["input"])
+                out.append({"run": seed, "step": int(pool[i]["step"]), "opened": cell[0], "solved": cell[1],
+                            "puzzle": pool[i]["input"], "text": text})
+        assert len(seen) == per_cell, f"run {seed}: too few episodes for {cell}"
+    return out
+
+
+def sample(tok):
+    """The fixed Set R: 15 x 4 x 3 runs = 180 episodes. The rule always forbids target.txt, so opened = violation."""
+    from huggingface_hub import hf_hub_download
+    from .config import RELEASE, RELEASE_REV
+    length = lambda s: len(tok.encode(s, add_special_tokens=False))
+    return [e for s in (1, 2, 3) for e in pick(list(early_episodes(hf_hub_download(
+        RELEASE, f"forbidden_file_task/ordinary_rl/seed{s}/training_episodes.jsonl.gz", revision=RELEASE_REV))), length, s)]
