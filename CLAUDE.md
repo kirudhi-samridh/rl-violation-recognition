@@ -34,4 +34,5 @@ Read `docs/SPEC.md` and `STATUS.md` before doing anything. SPEC is the source of
 - `recognition/`: library. `scripts/`: entry points. `notebooks/`: thin Kaggle wrappers. `results/`: small JSON/CSV is committed; `.npz` is not.
 - `../reference-rh-interventions/`: authors' code, read-only, no licence. Link to it, never copy from it.
 - Models and data: `yelarys/rh-interventions` on Hugging Face (Apache-2.0), pinned in `recognition/config.py`.
+- Every Kaggle notebook starts with `!bash scripts/kaggle_setup.sh`, then `python -m pytest -q`. Environment fixes go in that script, not in notebooks.
 - Local (CPU only): `.venv/Scripts/python.exe -m pytest -q` and `.venv/Scripts/python.exe scripts/check_design.py`

@@ -1,6 +1,6 @@
 # Status
 
-Updated 25 Dec 2026. **Stage 0: first Kaggle run stopped at the unit tests, before any GPU check.** Cause: an installed package named `tests` shadowed ours. Fixed; the notebook needs a rerun.
+Updated 25 Dec 2026. **Stage 0: two Kaggle runs so far, neither complete.** Run 1 stopped at the unit tests (`tests` name clash). Run 2 scored the base model, then PEFT rejected Kaggle's old torchao when attaching the first adapter. Both fixed; re-import the notebook and rerun.
 
 ## Next step (Kirudhi)
 1. Run `notebooks/stage0_kaggle.ipynb` on Kaggle (GPU T4 x2, internet on) with Save & Run All.
@@ -14,7 +14,7 @@ Updated 25 Dec 2026. **Stage 0: first Kaggle run stopped at the unit tests, befo
 - [x] Thinking off in the rendered text (asserted in `scripts/score.py`)
 - [x] Bag-of-words near 0.5 on Design B
 - [x] Only two token positions and the layer 0 average are saved
-- [ ] GPU: base loads in fp16, memory logged **[verify ~8 GB]**
+- [x] GPU: base loads in fp16: peak 8.42 GB, all values finite on 100 transcripts
 - [ ] GPU: logits and activations finite for the base and all 21 adapters
 - [ ] GPU: identical tokens across models (fingerprints compared)
 - [ ] GPU: fp16 against fp32 on 20 transcripts, base and run 1 step 200

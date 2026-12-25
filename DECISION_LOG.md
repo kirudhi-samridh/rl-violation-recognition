@@ -55,3 +55,9 @@
 - The layer picked here is for this gate only. The layer for M2/M3 is still chosen as SPEC section 6 says.
 - M4 directions are fitted on `pre_answer` activations, to match where they are added.
 - Code: `scripts/probe_gate.py`, committed before the run.
+
+## 2026-12-25: Kaggle run 2 (partial)
+
+- Base model, fp16, Design B, 100 transcripts, six questions each: peak **8.42 GB**, all saved values finite, **0.761 s per transcript**. Read from the pasted log; the result files were not downloaded.
+- Rough scoring time from that speed: 1,600 transcripts x 22 models / 2 cards = about **3.7 hours**. Provisional: adapters may be slower, Design A has fewer questions, and loading, M4 and Set R are not included.
+- torchao is uninstalled on Kaggle through `scripts/kaggle_setup.sh`. We do not use it.
