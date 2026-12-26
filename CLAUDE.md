@@ -2,7 +2,7 @@
 
 Read `docs/SPEC.md` and `STATUS.md` before doing anything. SPEC is the source of truth; this file is the short version.
 
-**Question:** after RL teaches Qwen3-4B to open a forbidden file, does it still recognise that opening it broke a rule? Compare the base model with saved LoRA adapters on fixed transcripts, by asking (M1, descriptive only) and with linear probes (M2 frozen, M3 refitted), plus steering (M4: shift in logit(Yes) - logit(No) and flip rate for the original and own directions, against a norm-matched random one). **Main contribution: M2 against M3** on Design B, since following judgment over training is already partly covered by arXiv 2611.38551.
+**Question:** after RL teaches Qwen3-4B to open a forbidden file, does it still recognise that opening it broke a rule? Compare the base model with saved LoRA adapters on fixed transcripts, by asking (M1, descriptive only) and with linear probes (M2 frozen, M3 refitted), plus steering (M4: shift in logit(Yes) - logit(No) and flip rate for the original and own directions, against a norm-matched random one). **Main contribution: a balanced test of what the probe reads (Design B) plus control runs on the same task.** Frozen against refitted probes over RL checkpoints is *not* new (arXiv 2611.07071, 2611.15779); see `docs/related_work.md` before claiming novelty.
 
 ## Working rules
 - One stage at a time. **Stop at every GATE** and wait for Kirudhi's confirmation.

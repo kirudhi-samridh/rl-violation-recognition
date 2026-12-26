@@ -370,3 +370,12 @@ All quoted numbers that were checked are right. Not every reading of them holds.
 - **"Locks down the damage confound."** The match is real: runs 1 and 2 have both the moved probe and reversed Design A answers. But it is two runs out of three, and learned cheating is present in the same runs. Run 2 at step 100 has the moved probe with rule recall intact (1.000 and 0.993), and garbling at step 200 is lowest in run 1 (32%), the run with the worst recall. Consistent with damage, not proof.
 
 **Stage 4.** Figures come from `scripts/stage4_figures.py`, using committed files only. The README has the word-order table and marks the separation result as exploratory.
+
+## 2026-12-26: novelty claim corrected
+
+- **The earlier draft of `docs/related_work.md` was wrong** to call frozen against refitted probes "the strongest remaining gap". That search covered three papers only. Fel et al. (2611.07071) do this comparison on a forbidden-file Countdown task, "Honesty Is a Race" (2611.15779) reports both probes after RL, and Nabi (2608.21919) reports a kept but turned direction after GRPO.
+- **Pitch now:** a small, controlled follow-up. New as far as found: a probe for the match between an explicit rule and an action with file name, wording and clause order balanced, the word-order shortcut, and cut-off failure in control runs that did not learn to cheat.
+- **Not pitched:** steering (inconclusive, one run) and "tests whether the change is temporary" (fixed transcripts, two undamaged checkpoints, nothing dropped at the primary position).
+- README: the first line now answers the title; Designs A and B and the 120/40/40 split are defined; the motivation is at the top.
+- No results changed.
+- Kirudhi then checked three papers directly: Figure 17 of Fel et al. has shaping runs only, no ordinary RL; Honesty Is a Race confirms the cut-off contrast; Nabi compares separately fitted directions at one checkpoint. Added with the caveat that our controls are `shaping_probe` runs.

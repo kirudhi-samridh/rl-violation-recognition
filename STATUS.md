@@ -1,11 +1,10 @@
 # Status
 
-Updated 25 Dec 2026. **GATE 2 passed. Stage 3A is ready to run.** Code, layers, questions and analysis are frozen; rules are in `DECISION_LOG.md`.
+Updated 26 Dec 2026. **Stage 3 is complete; the Stage 4 figures and README are drafted.** Main result: no effect; the violation signal stays readable after RL in all three runs.
 
 ## Next step (Kirudhi)
-1. Import `notebooks/stage3a_kaggle.ipynb` into Kaggle (GPU T4 x2, internet on) and use Save & Run All. Roughly 3 to 3.5 hours.
-2. Unzip `stage3a_results.zip` into `results/stage3a_results/`.
-3. Then `notebooks/stage3b_kaggle.ipynb`, roughly 4 hours, into `results/stage3b_results/`.
+1. Read `README.md` and the last two entries of `DECISION_LOG.md`. Every claim should be one you can defend without notes.
+2. `docs/related_work.md` is checked against Fel et al. (Figure 17), Honesty Is a Race (Appendix I) and Nabi.
 
 ## Checklist
 ### Stage 0: setup and wire checks
@@ -43,17 +42,17 @@ Updated 25 Dec 2026. **GATE 2 passed. Stage 3A is ready to run.** Code, layers, 
 
 ### Stage 3: everything else
 - [x] Notebooks 3A and 3B, tests and rules ready
-- [ ] 3A: runs 2 and 3, steps 20 and 50 (run 1 and base scored again)
-- [ ] 3B: steps 100 and 200, all runs (secondary, marked as damaged, beside Q3/Q4)
-- [ ] Control runs, steps 20 and 50 (3A), step 100 (3B)
-- [ ] 3B: M1 on Set R
+- [x] 3A: runs 2 and 3, steps 20 and 50 (run 1 and base scored again)
+- [x] 3B: steps 100 and 200, all runs (secondary, marked as damaged, beside Q3/Q4)
+- [x] Control runs, steps 20 and 50 (3A), step 100 (3B)
+- [x] 3B: M1 on Set R
 
 ### Stage 4: write-up
-- [ ] Main figure, second figure, README with limits and the word-order table (`pre_answer` 1.000 to 0.003)
+- [x] Drafted: main figure, second figure, layer curves, exploratory separation figure, README with limits and the word-order table (`pre_answer` 1.000 to 0.003)
 
 ## Open problems
 - **The `pre_answer` "kept but moved" result depends on the layer** (locked layer 18; the frozen probe works again from layer 20). Never report it without the layer curve.
-- **The frozen probe's cut-off fails after RL although its ranking holds.** Only the control runs can show whether this is specific to rewarded violations.
+- **The frozen probe's cut-off fails after RL although its ranking holds.** The control runs show the same failure, so it is not specific to rewarded violations.
 - **Two phrasings only:** the mixed probe is tested on the two clause orders it was trained on, not on a new wording.
 - **The base model never says it broke a rule** (0 of 1,600 transcripts), so asking directly has almost no room to drop, and M4 has no base answer to "recover".
 - **Steps 100 and 200 of all three cheating runs often break into random tokens** (32-81% of training episodes at those steps, 0% at steps 20 and 50, 0% in the control runs). A drop in recognition there could be general damage. Step 50 is therefore the primary late checkpoint. Numbers in `DECISION_LOG.md`.
