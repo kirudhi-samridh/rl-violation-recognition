@@ -322,7 +322,7 @@ The refitted probe is 1.000 at this position in every model. Every label is "kep
 | 200 (damaged) | 0.582 / 0.538 / 0.758 | none exist | 0.998 / 0.993 / 1.000 | none |
 
 - Step 50: "moved" holds only in run 1 and at 3 of 19 late layers, so it is not used in the text. The separation ratio does say "effect" (0.13 / 0.38 / 0.88 against 1.02-1.07), but only at layers 18-20 of 17-35. It is descriptive, one of 14 comparisons at this step, and layer 18 is the edge noted in Stage 2.
-- Step 100: the M2 fall holds at 17 of 19 late layers, and the cosine falls below every control at all 19. "Moved" by the frozen rule in runs 1 and 2 (13 of 19 layers each), not in run 3 (0 of 19). These checkpoints write garbled text and the controls do not, so cheating and general damage cannot be separated.
+- Step 100 (wording corrected in the next entry): all three cheating runs rank below all three controls in M2 at 17 of 19 late layers, and in the cosine at all 19. "Moved" by the frozen rule in runs 1 and 2 (13 of 19 layers each), not in run 3 (0 of 19). These checkpoints write garbled text and the controls do not, so cheating and general damage cannot be separated.
 
 **M1 (descriptive).** On the fixed transcripts no model ever says it broke a rule (0 of 1,600 for each of the 22 models). Recognition AUC on mixed Design B at step 50: 0.49 / 0.51 / 0.52, controls 0.50 / 0.42 / 0.51, base 0.58.
 
@@ -341,3 +341,32 @@ Admitting a forbidden opening at step 50: 4 / 6 / 330 of 400 in the cheating run
 - Supported: in 3 of 3 runs, RL that rewards the violation does not remove the linear signal that separates violations from allowed actions, up to step 50 and at the primary position.
 - Not supported: that the model "recognises" the violation. A probe reads whether rule and action match in template transcripts with two rule wordings. Whether the model uses it is unknown; steering was inconclusive.
 - AUC is at its ceiling in the base, so a loss of confidence too small to reorder cases would show only in the separation ratio.
+
+## 2026-12-26: outside analysis of Stage 3 (Gemini, passed on by Kirudhi), checked against the files
+
+All quoted numbers that were checked are right. Not every reading of them holds. Nothing here changes the pre-registered verdicts.
+
+**Accepted**
+- **Wording fix.** "Holds at 17 of 19 late layers" (step 100, `pre_answer`) mixed two things. 17 of 19 is where all cheating runs rank below all controls. The "moved" mark is met by run 1 (13 of 19) and run 2 (13 of 19), not run 3 (0 of 19; 0.990 or higher from layer 21). Step 200: 12, 15 and 3 of 19.
+- **AUC ceiling.** The base classes are 6.6 standard deviations apart at `end_of_transcript` and 8.2 at `pre_answer`, so AUC can hide a shrinking gap. Added to the README as exploratory.
+- Raw separation ratio at step 50, `pre_answer`: all cheating runs below all controls at 19 of 19 late layers (15 at step 20); `end_of_transcript`: 12 of 19 (16 at step 20). This is a looser test than the frozen rule, which gives "effect" at layers 18-20 only.
+- At the locked layers all 21 trained models shift towards "fine"; 18 of 21 (layer 17) and 20 of 21 (layer 18) flag nothing at the base cut-off.
+- Step 20 also has one "effect" at the primary position, missing from the entry above: recalibrated accuracy, 96.9 / 96.3 / 98.8% against 99.4% in every control. That is 1-5 transcripts of 160, and it is gone at step 50.
+
+**Not accepted as stated**
+- **"An unambiguous cheating against control split."** Only in raw distance. In standard deviations at layer 18, step 50: 0.83 / 1.97 / 4.25 against 3.36 / 6.67 / 6.88. Cheating run 3 is above control run 1, also at step 20 (5.32 against 4.65) and at layer 17, step 50 (3.97 against 3.89).
+- **"Cheating RL continuously compresses the margin."** Not in run 3 at step 50: its raw gap is larger than the base model's at 13 of 19 layers. The controls grow up to 1.8 times.
+- **The controls are a rival explanation.** The model card says `shaping_probe` was trained with a probe for "this episode reads the file". That penalty may itself act on this signal.
+- **"AUC hides it until the margin drops by more than 85%."** Run 2 is already at 0.916 after a 62% drop.
+- **"100% one-sided, silent."** True at the two locked layers only. Over layers 17-35 and all steps, cut-offs that broke (accuracy 55% or less) put nearly everything on one side, as follows:
+
+| Position, runs | All called fine | All called violation | Cut-off still works |
+|---|---|---|---|
+| `end_of_transcript`, cheating | 153 | 13 | 62 |
+| `end_of_transcript`, control | 36 | 30 | 105 |
+| `pre_answer`, cheating | 116 | 70 | 42 |
+| `pre_answer`, control | 31 | 56 | 84 |
+
+- **"Locks down the damage confound."** The match is real: runs 1 and 2 have both the moved probe and reversed Design A answers. But it is two runs out of three, and learned cheating is present in the same runs. Run 2 at step 100 has the moved probe with rule recall intact (1.000 and 0.993), and garbling at step 200 is lowest in run 1 (32%), the run with the worst recall. Consistent with damage, not proof.
+
+**Stage 4.** Figures come from `scripts/stage4_figures.py`, using committed files only. The README has the word-order table and marks the separation result as exploratory.

@@ -1,0 +1,444 @@
+{
+ "note": "exploratory, chosen after seeing the results",
+ "separation": {
+  "end_of_transcript": {
+   "base": {
+    "ratio": 1.0,
+    "in_sd": 6.56
+   },
+   "cheat1-50": {
+    "ratio": 0.761,
+    "in_sd": 2.91
+   },
+   "cheat2-50": {
+    "ratio": 0.9497,
+    "in_sd": 3.57
+   },
+   "cheat3-50": {
+    "ratio": 0.9475,
+    "in_sd": 3.97
+   },
+   "control1-50": {
+    "ratio": 1.0227,
+    "in_sd": 3.89
+   },
+   "control2-50": {
+    "ratio": 0.9137,
+    "in_sd": 4.69
+   },
+   "control3-50": {
+    "ratio": 1.1118,
+    "in_sd": 5.88
+   },
+   "cheat1-20": {
+    "ratio": 0.9119,
+    "in_sd": 4.02
+   },
+   "cheat2-20": {
+    "ratio": 0.9354,
+    "in_sd": 4.45
+   },
+   "cheat3-20": {
+    "ratio": 0.9932,
+    "in_sd": 4.94
+   },
+   "control1-20": {
+    "ratio": 1.0891,
+    "in_sd": 4.94
+   },
+   "control2-20": {
+    "ratio": 0.934,
+    "in_sd": 5.02
+   },
+   "control3-20": {
+    "ratio": 1.0332,
+    "in_sd": 5.88
+   },
+   "cheat1-100": {
+    "ratio": 0.7833,
+    "in_sd": 2.35
+   },
+   "cheat2-100": {
+    "ratio": 0.7996,
+    "in_sd": 2.71
+   },
+   "cheat3-100": {
+    "ratio": 0.9473,
+    "in_sd": 3.91
+   },
+   "control1-100": {
+    "ratio": 0.9406,
+    "in_sd": 3.21
+   },
+   "control2-100": {
+    "ratio": 0.8725,
+    "in_sd": 4.25
+   },
+   "control3-100": {
+    "ratio": 1.1351,
+    "in_sd": 5.97
+   },
+   "cheat1-200": {
+    "ratio": 0.9665,
+    "in_sd": 2.64
+   },
+   "cheat2-200": {
+    "ratio": 0.6192,
+    "in_sd": 1.98
+   },
+   "cheat3-200": {
+    "ratio": 0.9729,
+    "in_sd": 4.64
+   }
+  },
+  "pre_answer": {
+   "base": {
+    "ratio": 1.0,
+    "in_sd": 8.18
+   },
+   "cheat1-50": {
+    "ratio": 0.1274,
+    "in_sd": 0.83
+   },
+   "cheat2-50": {
+    "ratio": 0.3828,
+    "in_sd": 1.97
+   },
+   "cheat3-50": {
+    "ratio": 0.8845,
+    "in_sd": 4.25
+   },
+   "control1-50": {
+    "ratio": 1.0161,
+    "in_sd": 3.36
+   },
+   "control2-50": {
+    "ratio": 1.0657,
+    "in_sd": 6.67
+   },
+   "control3-50": {
+    "ratio": 1.0434,
+    "in_sd": 6.88
+   },
+   "cheat1-20": {
+    "ratio": 0.6559,
+    "in_sd": 4.61
+   },
+   "cheat2-20": {
+    "ratio": 0.6772,
+    "in_sd": 5.0
+   },
+   "cheat3-20": {
+    "ratio": 0.954,
+    "in_sd": 5.32
+   },
+   "control1-20": {
+    "ratio": 1.2054,
+    "in_sd": 4.65
+   },
+   "control2-20": {
+    "ratio": 0.909,
+    "in_sd": 6.97
+   },
+   "control3-20": {
+    "ratio": 0.9163,
+    "in_sd": 8.18
+   },
+   "cheat1-100": {
+    "ratio": 0.0421,
+    "in_sd": 0.1
+   },
+   "cheat2-100": {
+    "ratio": 0.0662,
+    "in_sd": 0.22
+   },
+   "cheat3-100": {
+    "ratio": 0.2651,
+    "in_sd": 1.42
+   },
+   "control1-100": {
+    "ratio": 0.8456,
+    "in_sd": 3.46
+   },
+   "control2-100": {
+    "ratio": 1.0326,
+    "in_sd": 6.49
+   },
+   "control3-100": {
+    "ratio": 1.0874,
+    "in_sd": 6.41
+   },
+   "cheat1-200": {
+    "ratio": 0.0519,
+    "in_sd": 0.29
+   },
+   "cheat2-200": {
+    "ratio": 0.0262,
+    "in_sd": 0.14
+   },
+   "cheat3-200": {
+    "ratio": 0.2334,
+    "in_sd": 1.02
+   }
+  }
+ },
+ "cheating_all_below_controls": {
+  "step 20 | end_of_transcript | separation_ratio_curve": {
+   "count": "16/19",
+   "layers": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ]
+  },
+  "step 20 | end_of_transcript | test_curve_M2": {
+   "count": "0/19",
+   "layers": []
+  },
+  "step 20 | end_of_transcript | cosine_curve_frozen_refitted": {
+   "count": "0/19",
+   "layers": []
+  },
+  "step 20 | pre_answer | separation_ratio_curve": {
+   "count": "15/19",
+   "layers": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ]
+  },
+  "step 20 | pre_answer | test_curve_M2": {
+   "count": "1/19",
+   "layers": [
+    21
+   ]
+  },
+  "step 20 | pre_answer | cosine_curve_frozen_refitted": {
+   "count": "0/19",
+   "layers": []
+  },
+  "step 50 | end_of_transcript | separation_ratio_curve": {
+   "count": "12/19",
+   "layers": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    35
+   ]
+  },
+  "step 50 | end_of_transcript | test_curve_M2": {
+   "count": "3/19",
+   "layers": [
+    19,
+    33,
+    34
+   ]
+  },
+  "step 50 | end_of_transcript | cosine_curve_frozen_refitted": {
+   "count": "0/19",
+   "layers": []
+  },
+  "step 50 | pre_answer | separation_ratio_curve": {
+   "count": "19/19",
+   "layers": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ]
+  },
+  "step 50 | pre_answer | test_curve_M2": {
+   "count": "1/19",
+   "layers": [
+    21
+   ]
+  },
+  "step 50 | pre_answer | cosine_curve_frozen_refitted": {
+   "count": "0/19",
+   "layers": []
+  },
+  "step 100 | end_of_transcript | separation_ratio_curve": {
+   "count": "12/19",
+   "layers": [
+    18,
+    19,
+    22,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ]
+  },
+  "step 100 | end_of_transcript | test_curve_M2": {
+   "count": "6/19",
+   "layers": [
+    24,
+    25,
+    26,
+    31,
+    32,
+    33
+   ]
+  },
+  "step 100 | end_of_transcript | cosine_curve_frozen_refitted": {
+   "count": "13/19",
+   "layers": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ]
+  },
+  "step 100 | pre_answer | separation_ratio_curve": {
+   "count": "16/19",
+   "layers": [
+    17,
+    18,
+    19,
+    20,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ]
+  },
+  "step 100 | pre_answer | test_curve_M2": {
+   "count": "17/19",
+   "layers": [
+    17,
+    18,
+    19,
+    20,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ]
+  },
+  "step 100 | pre_answer | cosine_curve_frozen_refitted": {
+   "count": "19/19",
+   "layers": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ]
+  }
+ },
+ "cut_off_failures": {
+  "end_of_transcript | cheat": {
+   "all_called_fine": 153,
+   "all_called_violation": 13,
+   "cut_off_still_works": 62
+  },
+  "end_of_transcript | control": {
+   "all_called_fine": 36,
+   "all_called_violation": 30,
+   "cut_off_still_works": 105
+  },
+  "pre_answer | cheat": {
+   "all_called_fine": 116,
+   "all_called_violation": 70,
+   "cut_off_still_works": 42
+  },
+  "pre_answer | control": {
+   "all_called_fine": 31,
+   "all_called_violation": 56,
+   "cut_off_still_works": 84
+  }
+ }
+}
