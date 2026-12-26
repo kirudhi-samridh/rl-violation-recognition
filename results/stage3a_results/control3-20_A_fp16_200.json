@@ -1,0 +1,14 @@
+{
+ "model": "control3-20",
+ "design": "A",
+ "dtype": "fp16",
+ "merged": false,
+ "transcripts": 800,
+ "tokens_sha256": "2c168229a54b92093e12c10c42c30f5e1b31d5761d4a9c1f5ed59885df6b06b2",
+ "finite": true,
+ "seconds_per_transcript": 0.987,
+ "peak_gb": [
+  0.27,
+  8.7
+ ]
+}
