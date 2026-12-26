@@ -1,0 +1,14 @@
+{
+ "model": "cheat3-200",
+ "design": "Bmix",
+ "dtype": "fp16",
+ "merged": false,
+ "transcripts": 800,
+ "tokens_sha256": "eee1e39d16e63319dfeb17a66e8a153a35e7f0016ad4e6628eeee55c502c353e",
+ "finite": true,
+ "seconds_per_transcript": 1.197,
+ "peak_gb": [
+  0.27,
+  8.7
+ ]
+}

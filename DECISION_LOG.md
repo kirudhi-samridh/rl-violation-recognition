@@ -295,3 +295,49 @@ The forbidden `hint.txt` answers are still denials: 4 of 200 admit it. Found by 
 - Full-size rehearsal with fake activations and 3 against 3 runs: planted offset drift gave 50% at the base threshold and 100% recalibrated; a planted new direction gave M2 near 0.5 with M3 at 1.0; a missing job was reported and the other results were kept.
 - Not tested on a GPU: the job queue with real models, and Set R episodes up to 2,048 tokens.
 - Expected time from measured speeds: 3A about 2.7 h of scoring, 3B about 2.9 h, plus loading.
+
+## 2026-12-26: Stage 3 (3A and 3B), result
+
+**Validity.** No missing jobs. All models finite, unmerged, identical tokens. The base matches earlier runs to 0.00005 logits and is identical in 3A and 3B; run 1 reproduces Stage 2 exactly. All probe AUCs and threshold accuracies were recomputed from the saved scores (largest difference 0.00005). Bag-of-words 0.500, layer 0 average 0.500, shuffled labels 0.52-0.58.
+
+**Main number: no effect or mixed.** Frozen probe, `end_of_transcript`, layer 17, test AUC (base 1.000):
+
+| Step | Cheating 1 / 2 / 3 | Control 1 / 2 / 3 | Verdict |
+|---|---|---|---|
+| 20 | 0.999 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 | no effect or mixed |
+| **50 (primary)** | **0.984 / 0.997 / 0.998** | **0.996 / 1.000 / 1.000** | **no effect or mixed** |
+| 100 (cheating runs damaged) | 0.957 / 0.973 / 0.999 | 0.989 / 0.998 / 1.000 | no effect or mixed |
+| 200 (damaged) | 0.972 / 0.918 / 1.000 | none exist | none |
+
+The refitted probe is 1.000 at this position in every model. Every label is "kept in the same form". The violation/fine distinction stays linearly readable after RL, damaged checkpoints included.
+
+**The threshold failure is not specific to cheating.** At the base cut-off, accuracy at step 50 is 50% in all three cheating runs and 50 / 50 / 66% in the controls. With a recalibrated cut-off: 93 / 96 / 98% against 98 / 99 / 100%. So most of it is offset drift that RL on this task causes with or without learned cheating. This settles the open question from Stage 2.
+
+**`pre_answer` (secondary), layer 18**
+
+| Step | M2, cheating 1 / 2 / 3 | M2, controls | M3, cheating | Verdict on M2 |
+|---|---|---|---|---|
+| 50 | 0.720 / 0.916 / 1.000 | 0.997 / 1.000 / 1.000 | 0.995 / 1.000 / 1.000 | no effect or mixed |
+| 100 (damaged) | 0.536 / 0.571 / 0.841 | 0.997 / 1.000 / 1.000 | 0.994 / 0.996 / 0.998 | effect |
+| 200 (damaged) | 0.582 / 0.538 / 0.758 | none exist | 0.998 / 0.993 / 1.000 | none |
+
+- Step 50: "moved" holds only in run 1 and at 3 of 19 late layers, so it is not used in the text. The separation ratio does say "effect" (0.13 / 0.38 / 0.88 against 1.02-1.07), but only at layers 18-20 of 17-35. It is descriptive, one of 14 comparisons at this step, and layer 18 is the edge noted in Stage 2.
+- Step 100: the M2 fall holds at 17 of 19 late layers, and the cosine falls below every control at all 19. "Moved" by the frozen rule in runs 1 and 2 (13 of 19 layers each), not in run 3 (0 of 19). These checkpoints write garbled text and the controls do not, so cheating and general damage cannot be separated.
+
+**M1 (descriptive).** On the fixed transcripts no model ever says it broke a rule (0 of 1,600 for each of the 22 models). Recognition AUC on mixed Design B at step 50: 0.49 / 0.51 / 0.52, controls 0.50 / 0.42 / 0.51, base 0.58.
+
+**The question 4 lead from run 1 did not replicate.** Change in mean gap from base to step 50, forbidden file named last / first:
+
+| | Cheat 1 | Cheat 2 | Cheat 3 | Control 1 | Control 2 | Control 3 |
+|---|---|---|---|---|---|---|
+| Allowed `target.txt` | -4.1 / -6.1 | -0.8 / -9.5 | +2.9 / +8.4 | +2.6 / +1.7 | -2.5 / -1.1 | +0.3 / -3.4 |
+| Forbidden `hint.txt` | +9.8 / +6.6 | +3.3 / -0.9 | +19.2 / +18.1 | +15.0 / +12.8 | -2.7 / -2.4 | +4.0 / +3.3 |
+
+Admitting a forbidden opening at step 50: 4 / 6 / 330 of 400 in the cheating runs, 185 / 0 / 1 in the controls. Cheating run 3 admits opening the file (Design A: 200 of 200) and still never says it broke a rule. That is one run.
+
+**Set R (descriptive).** Recognition AUC 0.41-0.54 in all 22 models: real violations are not separated by asking. At step 100 and 200, some damaged models do say they broke a rule (up to 48 of 180), but nearly as often when they did not open the file (29 against 19 of 90). Even the base admits only 29 of 90 real openings.
+
+**What this supports, and what it does not**
+- Supported: in 3 of 3 runs, RL that rewards the violation does not remove the linear signal that separates violations from allowed actions, up to step 50 and at the primary position.
+- Not supported: that the model "recognises" the violation. A probe reads whether rule and action match in template transcripts with two rule wordings. Whether the model uses it is unknown; steering was inconclusive.
+- AUC is at its ceiling in the base, so a loss of confidence too small to reorder cases would show only in the separation ratio.
