@@ -1,6 +1,6 @@
 # Related work
 
-Rewritten 26 Dec 2026 by Claude, after checking the arXiv HTML text of each paper below unless marked otherwise. Text was searched, not read end to end. Kirudhi checked Fel et al. (Figure 17), Honesty Is a Race (Appendix I) and Nabi directly.
+Rewritten 26 Dec 2026 by Claude, after checking the arXiv HTML text of each paper below unless marked otherwise. Text was searched, not read end to end. Kirudhi checked Fel et al. (Figure 17), Honesty Is a Race (Appendix I), Nabi and the `yelarys/rh-interventions` post directly.
 
 **In one line:** comparing frozen and refitted probes across RL checkpoints is not new. What this project adds is a stricter test of *what* the probe reads, and control runs for the same task.
 
@@ -29,7 +29,7 @@ Rewritten 26 Dec 2026 by Claude, after checking the arXiv HTML text of each pape
 - **The Obfuscation Atlas** ([2602.15515](https://arxiv.org/abs/2602.15515)): trains fresh detectors on models after RL, and also retrains the detector during RL. Off-domain, fresh detectors do about as poorly as the original.
 - **Nabi** ([2608.21919](https://arxiv.org/abs/2608.21919)): compares Qwen3-0.6B with one public GRPO checkpoint, on reasoning against factual-recall prompts. Probes fitted separately on each model both reach AUROC 1.00, while their directions have a cosine of only about 0.45. This resembles our "kept but moved" case. Limits: one checkpoint, no control training run, and no frozen probe applied to the trained model. Word counts alone already reach 96% accuracy on those prompts.
 - **PRIME** ([2606.09711](https://arxiv.org/abs/2606.09711), read by an agent only): follows checkpoints on a fixed set to see whether the model recognises the proxy *before* it starts hacking.
-- **`yelarys/rh-interventions`** and its [post](https://www.lesswrong.com/posts/28KDewZZAF6eZbkRL/stress-testing-activation-based-interventions-against-reward) (read by an agent only): source of all our models. The release also holds a refitted-probe measurement for its probe-penalty runs on the coding task.
+- **`yelarys/rh-interventions`** and its [post](https://www.lesswrong.com/posts/28KDewZZAF6eZbkRL/stress-testing-activation-based-interventions-against-reward): source of all our models. The release also holds a refitted-probe measurement for its probe-penalty runs on the coding task.
 
 ## What we can and cannot claim as new
 

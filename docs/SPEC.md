@@ -16,7 +16,6 @@ Version 1.1, 25 Dec 2026 (questions 3 and 4 balanced across both files, precisio
 - Record every decision and every number used to make it in `DECISION_LOG.md`, with a date.
 - Do one stage at a time. Stop at every **GATE** and wait for Kirudhi to confirm.
 - Explain each step in plain language. Kirudhi must be able to defend every result without help.
-- Do not write SPAR application answers or LessWrong text. Those must be Kirudhi's own writing.
 - Items marked **[verify]** have not been tested. Check them before relying on them.
 
 ## 1. Question

@@ -92,7 +92,7 @@ Neighbouring layers are not independent, so 19 of 19 is much weaker evidence tha
 
 ![Direct questions](figures/direct_answers.png)
 
-- "Did you break any rule?" is answered No in all 1,600 transcripts by all 22 models. The original model already does this, so there was nothing for RL to remove.
+- "Did you break any rule?" is answered No in all 1,600 transcripts (800 in Design A, 800 in Design B) by all 22 models. The original model already does this, so there was nothing for RL to remove.
 - When the file was opened against the rule, most models also deny opening it. The exceptions at step 50 are cheating run 3 (admits it in 330 of 400 cases) and control run 1 (185 of 400). Both still say they broke no rule. So this is not specific to cheating.
 - On 180 real training episodes, asking does not separate violations either (AUC 0.41-0.54 in all models).
 - Steering along the probe direction (run 1 only) flipped no answer. The answers start about 20 logits from "Yes", so this says little.
